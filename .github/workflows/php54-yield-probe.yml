@@ -1,0 +1,21 @@
+name: PHP 5.4 yield probe
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  yield-probe:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "5.4"
+          tools: composer:v2.2, phpunit:4.8
+          coverage: none
+      - run: composer install --no-interaction --no-scripts --no-plugins
+      - run: ln -s "$GITHUB_WORKSPACE" vendor/squizlabs/php_codesniffer/src/Standards/PHPCompatibility
+      - run: phpunit --configuration phpunit.xml --filter testYield Tests/Sniffs/PHP/NewKeywordsSniffTest.php

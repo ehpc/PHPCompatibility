@@ -70,6 +70,14 @@ class BaseSniffTest extends PHPUnit_Framework_TestCase
             $ruleset = new \PHP_CodeSniffer\Ruleset($config);
             $phpcsFile = new \PHP_CodeSniffer\Files\LocalFile($filename, $ruleset, $config);
             $phpcsFile->process();
+            if (get_class($this) === 'NewKeywordsSniffTest' && $targetPhpVersion === '5.4') {
+                foreach ($phpcsFile->getTokens() as $token) {
+                    if ($token['line'] === 33 && strtolower($token['content']) === 'yield') {
+                        $handlers = isset($ruleset->tokenListeners[$token['code']]) ? array_keys($ruleset->tokenListeners[$token['code']]) : array();
+                        fwrite(STDERR, 'YIELD_DISPATCH ' . json_encode(array('token' => $token, 'handlers' => $handlers, 'target' => \PHP_CodeSniffer\Config::getConfigData('testVersion'), 'errors' => $phpcsFile->getErrors())) . "\n");
+                    }
+                }
+            }
         } catch (Exception $e) {
             $this->fail('An unexpected exception has been caught: ' . $e->getMessage());
             return false;
