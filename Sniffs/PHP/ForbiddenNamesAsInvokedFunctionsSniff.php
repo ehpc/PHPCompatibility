@@ -36,6 +36,8 @@ class ForbiddenNamesAsInvokedFunctionsSniff extends Sniff
     protected $targetedTokens = array(
         \T_ABSTRACT   => '5.0',
         \T_CALLABLE   => '5.4',
+        \T_CLONE      => '5.0',
+        \T_THROW      => '5.0',
         \T_CATCH      => '5.0',
         \T_FINAL      => '5.0',
         \T_FINALLY    => '5.5',
@@ -67,6 +69,8 @@ class ForbiddenNamesAsInvokedFunctionsSniff extends Sniff
     protected $targetedStringTokens = array(
         'abstract'   => '5.0',
         'callable'   => '5.4',
+        'clone'      => '5.0',
+        'throw'      => '5.0',
         'catch'      => '5.0',
         'final'      => '5.0',
         'finally'    => '5.5',

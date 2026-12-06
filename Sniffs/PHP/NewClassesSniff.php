@@ -671,6 +671,16 @@ class NewClassesSniff extends AbstractNewFeatureSniff
     {
         $tokens = $phpcsFile->getTokens();
 
+        // Interfaces historically included in the class-instantiation check.
+        $legacyInterfaces = array('jsonserializable' => '5.3');
+        if ($tokens[$stackPtr]['type'] === 'T_NEW') {
+            $name = ltrim($this->getFQClassNameFromNewToken($phpcsFile, $stackPtr), '\\');
+            $nameLc = strtolower($name);
+            if (isset($legacyInterfaces[$nameLc]) && $this->supportsBelow($legacyInterfaces[$nameLc])) {
+                $phpcsFile->addError('The built-in class %s is not present in PHP version %s or earlier', $stackPtr, 'NewLegacyInterface', array($name, $legacyInterfaces[$nameLc]));
+            }
+        }
+
         switch ($tokens[$stackPtr]['type']) {
             case 'T_FUNCTION':
             case 'T_CLOSURE':

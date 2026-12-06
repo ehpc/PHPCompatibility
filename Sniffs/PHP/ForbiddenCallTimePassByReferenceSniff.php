@@ -231,7 +231,15 @@ class ForbiddenCallTimePassByReferenceSniff extends Sniff
             }
 
             if ($phpcsFile->isReference($tokenBefore) === false) {
-                continue;
+                // Preserve the original check for global constants before an ampersand.
+                $beforeAmp = $phpcsFile->findPrevious(Tokens::$emptyTokens, ($tokenBefore - 1), $searchStartToken, true);
+                if ($beforeAmp === false || $tokens[$beforeAmp]['type'] !== 'T_STRING') {
+                    continue;
+                }
+                $beforeName = $phpcsFile->findPrevious(Tokens::$emptyTokens, ($beforeAmp - 1), $searchStartToken, true);
+                if ($beforeName !== false && in_array($tokens[$beforeName]['code'], array(\T_OBJECT_OPERATOR, \T_DOUBLE_COLON), true)) {
+                    continue;
+                }
             }
 
             // Checking this: $value = my_function(...[*]&$arg...).
