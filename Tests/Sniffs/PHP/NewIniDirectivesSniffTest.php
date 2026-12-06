@@ -39,7 +39,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.1');
 
         $this->assertError($file, 7, "INI directive 'allow_url_include' is not present in PHP version 5.1 or earlier");
-        $this->assertError($file, 8, "INI directive 'allow_url_include' is not present in PHP version 5.1 or earlier");
+        $this->assertWarning($file, 8, "INI directive 'allow_url_include' is not present in PHP version 5.1 or earlier");
 
         // Line 9 tests using double quotes
         $this->assertError($file, 9, "INI directive 'allow_url_include' is not present in PHP version 5.1 or earlier");
@@ -55,7 +55,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.1');
 
         $this->assertError($file, 11, "INI directive 'pcre.backtrack_limit' is not present in PHP version 5.1 or earlier");
-        $this->assertError($file, 12, "INI directive 'pcre.backtrack_limit' is not present in PHP version 5.1 or earlier");
+        $this->assertWarning($file, 12, "INI directive 'pcre.backtrack_limit' is not present in PHP version 5.1 or earlier");
     }
 
     /**
@@ -68,7 +68,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.1');
 
         $this->assertError($file, 14, "INI directive 'pcre.recursion_limit' is not present in PHP version 5.1 or earlier");
-        $this->assertError($file, 15, "INI directive 'pcre.recursion_limit' is not present in PHP version 5.1 or earlier");
+        $this->assertWarning($file, 15, "INI directive 'pcre.recursion_limit' is not present in PHP version 5.1 or earlier");
     }
 
     /**
@@ -81,7 +81,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.1');
 
         $this->assertError($file, 17, "INI directive 'session.cookie_httponly' is not present in PHP version 5.1 or earlier");
-        $this->assertError($file, 18, "INI directive 'session.cookie_httponly' is not present in PHP version 5.1 or earlier");
+        $this->assertWarning($file, 18, "INI directive 'session.cookie_httponly' is not present in PHP version 5.1 or earlier");
     }
 
     /**
@@ -94,12 +94,12 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.1');
 
         $this->assertError($file, 20, "INI directive 'max_input_nesting_level' is not present in PHP version 5.2.2 or earlier");
-        $this->assertError($file, 21, "INI directive 'max_input_nesting_level' is not present in PHP version 5.2.2 or earlier");
+        $this->assertWarning($file, 21, "INI directive 'max_input_nesting_level' is not present in PHP version 5.2.2 or earlier");
 
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.2');
 
         $this->assertError($file, 20, "INI directive 'max_input_nesting_level' is not present in PHP version 5.2.2 or earlier");
-        $this->assertError($file, 21, "INI directive 'max_input_nesting_level' is not present in PHP version 5.2.2 or earlier");
+        $this->assertWarning($file, 21, "INI directive 'max_input_nesting_level' is not present in PHP version 5.2.2 or earlier");
     }
 
     /**
@@ -112,7 +112,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.2');
 
         $this->assertError($file, 23, "INI directive 'user_ini.filename' is not present in PHP version 5.2 or earlier");
-        $this->assertError($file, 24, "INI directive 'user_ini.filename' is not present in PHP version 5.2 or earlier");
+        $this->assertWarning($file, 24, "INI directive 'user_ini.filename' is not present in PHP version 5.2 or earlier");
     }
 
     /**
@@ -125,7 +125,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.2');
 
         $this->assertError($file, 26, "INI directive 'user_ini.cache_ttl' is not present in PHP version 5.2 or earlier");
-        $this->assertError($file, 27, "INI directive 'user_ini.cache_ttl' is not present in PHP version 5.2 or earlier");
+        $this->assertWarning($file, 27, "INI directive 'user_ini.cache_ttl' is not present in PHP version 5.2 or earlier");
     }
 
     /**
@@ -138,7 +138,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.2');
 
         $this->assertError($file, 29, "INI directive 'exit_on_timeout' is not present in PHP version 5.2 or earlier");
-        $this->assertError($file, 30, "INI directive 'exit_on_timeout' is not present in PHP version 5.2 or earlier");
+        $this->assertWarning($file, 30, "INI directive 'exit_on_timeout' is not present in PHP version 5.2 or earlier");
     }
 
     /**
@@ -151,7 +151,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.2');
 
         $this->assertError($file, 32, "INI directive 'mbstring.http_output_conv_mimetype' is not present in PHP version 5.2 or earlier");
-        $this->assertError($file, 33, "INI directive 'mbstring.http_output_conv_mimetype' is not present in PHP version 5.2 or earlier");
+        $this->assertWarning($file, 33, "INI directive 'mbstring.http_output_conv_mimetype' is not present in PHP version 5.2 or earlier");
     }
 
     /**
@@ -164,7 +164,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.2');
 
         $this->assertError($file, 35, "INI directive 'request_order' is not present in PHP version 5.2 or earlier");
-        $this->assertError($file, 36, "INI directive 'request_order' is not present in PHP version 5.2 or earlier");
+        $this->assertWarning($file, 36, "INI directive 'request_order' is not present in PHP version 5.2 or earlier");
     }
 
     /**
@@ -177,7 +177,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.3');
 
         $this->assertError($file, 38, "INI directive 'cli.pager' is not present in PHP version 5.3 or earlier");
-        $this->assertError($file, 39, "INI directive 'cli.pager' is not present in PHP version 5.3 or earlier");
+        $this->assertWarning($file, 39, "INI directive 'cli.pager' is not present in PHP version 5.3 or earlier");
     }
 
     /**
@@ -190,7 +190,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.3');
 
         $this->assertError($file, 41, "INI directive 'cli.prompt' is not present in PHP version 5.3 or earlier");
-        $this->assertError($file, 42, "INI directive 'cli.prompt' is not present in PHP version 5.3 or earlier");
+        $this->assertWarning($file, 42, "INI directive 'cli.prompt' is not present in PHP version 5.3 or earlier");
     }
 
     /**
@@ -203,7 +203,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.3');
 
         $this->assertError($file, 44, "INI directive 'cli_server.color' is not present in PHP version 5.3 or earlier");
-        $this->assertError($file, 45, "INI directive 'cli_server.color' is not present in PHP version 5.3 or earlier");
+        $this->assertWarning($file, 45, "INI directive 'cli_server.color' is not present in PHP version 5.3 or earlier");
     }
 
     /**
@@ -216,7 +216,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.3');
 
         $this->assertError($file, 47, "INI directive 'max_input_vars' is not present in PHP version 5.3.8 or earlier");
-        $this->assertError($file, 48, "INI directive 'max_input_vars' is not present in PHP version 5.3.8 or earlier");
+        $this->assertWarning($file, 48, "INI directive 'max_input_vars' is not present in PHP version 5.3.8 or earlier");
     }
 
     /**
@@ -229,7 +229,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.3');
 
         $this->assertError($file, 50, "INI directive 'zend.multibyte' is not present in PHP version 5.3 or earlier");
-        $this->assertError($file, 51, "INI directive 'zend.multibyte' is not present in PHP version 5.3 or earlier");
+        $this->assertWarning($file, 51, "INI directive 'zend.multibyte' is not present in PHP version 5.3 or earlier");
     }
 
     /**
@@ -242,7 +242,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.3');
 
         $this->assertError($file, 53, "INI directive 'zend.script_encoding' is not present in PHP version 5.3 or earlier");
-        $this->assertError($file, 54, "INI directive 'zend.script_encoding' is not present in PHP version 5.3 or earlier");
+        $this->assertWarning($file, 54, "INI directive 'zend.script_encoding' is not present in PHP version 5.3 or earlier");
     }
 
     /**
@@ -255,7 +255,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.3');
 
         $this->assertError($file, 56, "INI directive 'zend.signal_check' is not present in PHP version 5.3 or earlier");
-        $this->assertError($file, 57, "INI directive 'zend.signal_check' is not present in PHP version 5.3 or earlier");
+        $this->assertWarning($file, 57, "INI directive 'zend.signal_check' is not present in PHP version 5.3 or earlier");
     }
 
     /**
@@ -268,7 +268,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.3');
 
         $this->assertError($file, 59, "INI directive 'session.upload_progress.enabled' is not present in PHP version 5.3 or earlier");
-        $this->assertError($file, 60, "INI directive 'session.upload_progress.enabled' is not present in PHP version 5.3 or earlier");
+        $this->assertWarning($file, 60, "INI directive 'session.upload_progress.enabled' is not present in PHP version 5.3 or earlier");
     }
 
     /**
@@ -281,7 +281,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.3');
 
         $this->assertError($file, 62, "INI directive 'session.upload_progress.cleanup' is not present in PHP version 5.3 or earlier");
-        $this->assertError($file, 63, "INI directive 'session.upload_progress.cleanup' is not present in PHP version 5.3 or earlier");
+        $this->assertWarning($file, 63, "INI directive 'session.upload_progress.cleanup' is not present in PHP version 5.3 or earlier");
     }
 
     /**
@@ -294,7 +294,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.3');
 
         $this->assertError($file, 65, "INI directive 'session.upload_progress.name' is not present in PHP version 5.3 or earlier");
-        $this->assertError($file, 66, "INI directive 'session.upload_progress.name' is not present in PHP version 5.3 or earlier");
+        $this->assertWarning($file, 66, "INI directive 'session.upload_progress.name' is not present in PHP version 5.3 or earlier");
     }
 
     /**
@@ -307,7 +307,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.3');
 
         $this->assertError($file, 68, "INI directive 'session.upload_progress.freq' is not present in PHP version 5.3 or earlier");
-        $this->assertError($file, 69, "INI directive 'session.upload_progress.freq' is not present in PHP version 5.3 or earlier");
+        $this->assertWarning($file, 69, "INI directive 'session.upload_progress.freq' is not present in PHP version 5.3 or earlier");
     }
 
     /**
@@ -320,7 +320,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.3');
 
         $this->assertError($file, 71, "INI directive 'enable_post_data_reading' is not present in PHP version 5.3 or earlier");
-        $this->assertError($file, 72, "INI directive 'enable_post_data_reading' is not present in PHP version 5.3 or earlier");
+        $this->assertWarning($file, 72, "INI directive 'enable_post_data_reading' is not present in PHP version 5.3 or earlier");
     }
 
     /**
@@ -333,7 +333,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.3');
 
         $this->assertError($file, 74, "INI directive 'windows_show_crt_warning' is not present in PHP version 5.3 or earlier");
-        $this->assertError($file, 75, "INI directive 'windows_show_crt_warning' is not present in PHP version 5.3 or earlier");
+        $this->assertWarning($file, 75, "INI directive 'windows_show_crt_warning' is not present in PHP version 5.3 or earlier");
     }
 
     /**
@@ -346,7 +346,7 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.4');
 
         $this->assertError($file, 77, "INI directive 'intl.use_exceptions' is not present in PHP version 5.4 or earlier");
-        $this->assertError($file, 78, "INI directive 'intl.use_exceptions' is not present in PHP version 5.4 or earlier");
+        $this->assertWarning($file, 78, "INI directive 'intl.use_exceptions' is not present in PHP version 5.4 or earlier");
     }
 
     /**
@@ -359,6 +359,6 @@ class NewIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/new_ini_directives.php', '5.4');
 
         $this->assertError($file, 80, "INI directive 'mysqlnd.sha256_server_public_key' is not present in PHP version 5.4 or earlier");
-        $this->assertError($file, 81, "INI directive 'mysqlnd.sha256_server_public_key' is not present in PHP version 5.4 or earlier");
+        $this->assertWarning($file, 81, "INI directive 'mysqlnd.sha256_server_public_key' is not present in PHP version 5.4 or earlier");
     }
 }

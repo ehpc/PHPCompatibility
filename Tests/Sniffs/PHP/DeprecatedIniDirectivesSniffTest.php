@@ -25,7 +25,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
 
         $this->assertError($file, 3, "INI directive 'define_syslog_variables' is deprecated since PHP 5.3 and removed since PHP 5.4");
-        $this->assertError($file, 4, "INI directive 'define_syslog_variables' is deprecated since PHP 5.3 and removed since PHP 5.4");
+        $this->assertWarning($file, 4, "INI directive 'define_syslog_variables' is deprecated since PHP 5.3 and removed since PHP 5.4");
     }
 
     /**
@@ -38,7 +38,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
 
         $this->assertError($file, 6, "INI directive 'register_globals' is deprecated since PHP 5.3 and removed since PHP 5.4");
-        $this->assertError($file, 7, "INI directive 'register_globals' is deprecated since PHP 5.3 and removed since PHP 5.4");
+        $this->assertWarning($file, 7, "INI directive 'register_globals' is deprecated since PHP 5.3 and removed since PHP 5.4");
     }
 
     /**
@@ -51,7 +51,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
 
         $this->assertError($file, 9, "INI directive 'register_long_arrays' is deprecated since PHP 5.3 and removed since PHP 5.4");
-        $this->assertError($file, 10, "INI directive 'register_long_arrays' is deprecated since PHP 5.3 and removed since PHP 5.4");
+        $this->assertWarning($file, 10, "INI directive 'register_long_arrays' is deprecated since PHP 5.3 and removed since PHP 5.4");
     }
 
     /**
@@ -64,7 +64,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
 
         $this->assertError($file, 12, "INI directive 'magic_quotes_gpc' is deprecated since PHP 5.3 and removed since PHP 5.4");
-        $this->assertError($file, 13, "INI directive 'magic_quotes_gpc' is deprecated since PHP 5.3 and removed since PHP 5.4");
+        $this->assertWarning($file, 13, "INI directive 'magic_quotes_gpc' is deprecated since PHP 5.3 and removed since PHP 5.4");
     }
 
     /**
@@ -77,7 +77,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
 
         $this->assertError($file, 15, "INI directive 'magic_quotes_runtime' is deprecated since PHP 5.3 and removed since PHP 5.4");
-        $this->assertError($file, 16, "INI directive 'magic_quotes_runtime' is deprecated since PHP 5.3 and removed since PHP 5.4");
+        $this->assertWarning($file, 16, "INI directive 'magic_quotes_runtime' is deprecated since PHP 5.3 and removed since PHP 5.4");
     }
 
     /**
@@ -90,7 +90,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
 
         $this->assertError($file, 18, "INI directive 'magic_quotes_sybase' is deprecated since PHP 5.3 and removed since PHP 5.4");
-        $this->assertError($file, 19, "INI directive 'magic_quotes_sybase' is deprecated since PHP 5.3 and removed since PHP 5.4");
+        $this->assertWarning($file, 19, "INI directive 'magic_quotes_sybase' is deprecated since PHP 5.3 and removed since PHP 5.4");
     }
 
     /**
@@ -103,7 +103,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
 
         $this->assertError($file, 21, "INI directive 'allow_call_time_pass_reference' is deprecated since PHP 5.3 and removed since PHP 5.4");
-        $this->assertError($file, 22, "INI directive 'allow_call_time_pass_reference' is deprecated since PHP 5.3 and removed since PHP 5.4");
+        $this->assertWarning($file, 22, "INI directive 'allow_call_time_pass_reference' is deprecated since PHP 5.3 and removed since PHP 5.4");
     }
 
     /**
@@ -116,7 +116,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
 
         $this->assertError($file, 24, "INI directive 'highlight.bg' is deprecated since PHP 5.3 and removed since PHP 5.4");
-        $this->assertError($file, 25, "INI directive 'highlight.bg' is deprecated since PHP 5.3 and removed since PHP 5.4");
+        $this->assertWarning($file, 25, "INI directive 'highlight.bg' is deprecated since PHP 5.3 and removed since PHP 5.4");
     }
 
     /**
@@ -129,7 +129,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
 
         $this->assertError($file, 27, "INI directive 'session.bug_compat_42' is deprecated since PHP 5.3 and removed since PHP 5.4");
-        $this->assertError($file, 28, "INI directive 'session.bug_compat_42' is deprecated since PHP 5.3 and removed since PHP 5.4");
+        $this->assertWarning($file, 28, "INI directive 'session.bug_compat_42' is deprecated since PHP 5.3 and removed since PHP 5.4");
     }
 
     /**
@@ -142,7 +142,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
 
         $this->assertError($file, 30, "INI directive 'session.bug_compat_warn' is deprecated since PHP 5.3 and removed since PHP 5.4");
-        $this->assertError($file, 31, "INI directive 'session.bug_compat_warn' is deprecated since PHP 5.3 and removed since PHP 5.4");
+        $this->assertWarning($file, 31, "INI directive 'session.bug_compat_warn' is deprecated since PHP 5.3 and removed since PHP 5.4");
     }
 
     /**
@@ -155,7 +155,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
 
         $this->assertError($file, 33, "INI directive 'y2k_compliance' is deprecated since PHP 5.3 and removed since PHP 5.4");
-        $this->assertError($file, 34, "INI directive 'y2k_compliance' is deprecated since PHP 5.3 and removed since PHP 5.4");
+        $this->assertWarning($file, 34, "INI directive 'y2k_compliance' is deprecated since PHP 5.3 and removed since PHP 5.4");
     }
 
     /**
@@ -168,7 +168,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
 
         $this->assertError($file, 36, "INI directive 'zend.ze1_compatibility_mode' is removed since PHP 5.3");
-        $this->assertError($file, 37, "INI directive 'zend.ze1_compatibility_mode' is removed since PHP 5.3");
+        $this->assertWarning($file, 37, "INI directive 'zend.ze1_compatibility_mode' is removed since PHP 5.3");
     }
 
     /**
@@ -181,7 +181,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
 
         $this->assertError($file, 39, "INI directive 'safe_mode' is deprecated since PHP 5.3 and removed since PHP 5.4");
-        $this->assertError($file, 40, "INI directive 'safe_mode' is deprecated since PHP 5.3 and removed since PHP 5.4");
+        $this->assertWarning($file, 40, "INI directive 'safe_mode' is deprecated since PHP 5.3 and removed since PHP 5.4");
     }
 
     /**
@@ -194,7 +194,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
 
         $this->assertError($file, 42, "INI directive 'safe_mode_gid' is deprecated since PHP 5.3 and removed since PHP 5.4");
-        $this->assertError($file, 43, "INI directive 'safe_mode_gid' is deprecated since PHP 5.3 and removed since PHP 5.4");
+        $this->assertWarning($file, 43, "INI directive 'safe_mode_gid' is deprecated since PHP 5.3 and removed since PHP 5.4");
     }
 
     /**
@@ -207,7 +207,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
 
         $this->assertError($file, 45, "INI directive 'safe_mode_include_dir' is deprecated since PHP 5.3 and removed since PHP 5.4");
-        $this->assertError($file, 46, "INI directive 'safe_mode_include_dir' is deprecated since PHP 5.3 and removed since PHP 5.4");
+        $this->assertWarning($file, 46, "INI directive 'safe_mode_include_dir' is deprecated since PHP 5.3 and removed since PHP 5.4");
     }
 
     /**
@@ -220,7 +220,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
 
         $this->assertError($file, 48, "INI directive 'safe_mode_exec_dir' is deprecated since PHP 5.3 and removed since PHP 5.4");
-        $this->assertError($file, 49, "INI directive 'safe_mode_exec_dir' is deprecated since PHP 5.3 and removed since PHP 5.4");
+        $this->assertWarning($file, 49, "INI directive 'safe_mode_exec_dir' is deprecated since PHP 5.3 and removed since PHP 5.4");
     }
 
     /**
@@ -233,7 +233,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
 
         $this->assertError($file, 51, "INI directive 'safe_mode_allowed_env_vars' is deprecated since PHP 5.3 and removed since PHP 5.4");
-        $this->assertError($file, 52, "INI directive 'safe_mode_allowed_env_vars' is deprecated since PHP 5.3 and removed since PHP 5.4");
+        $this->assertWarning($file, 52, "INI directive 'safe_mode_allowed_env_vars' is deprecated since PHP 5.3 and removed since PHP 5.4");
     }
 
     /**
@@ -246,7 +246,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
 
         $this->assertError($file, 54, "INI directive 'safe_mode_protected_env_vars' is deprecated since PHP 5.3 and removed since PHP 5.4");
-        $this->assertError($file, 55, "INI directive 'safe_mode_protected_env_vars' is deprecated since PHP 5.3 and removed since PHP 5.4");
+        $this->assertWarning($file, 55, "INI directive 'safe_mode_protected_env_vars' is deprecated since PHP 5.3 and removed since PHP 5.4");
     }
 
     /**
