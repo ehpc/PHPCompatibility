@@ -104,6 +104,10 @@ class BaseSniffTest extends PHPUnit_Framework_TestCase
         }
 
         $insteadMessagesString = implode(', ', $insteadFoundMessages);
+        if (strpos($insteadMessagesString, $expectedMessage) === false) {
+            $observed = $this->showViolations($file);
+            fwrite(STDERR, 'MIGRATION_SAME ' . json_encode(array('case' => get_class($this) . '::' . $this->getName(), 'line' => $lineNumber, 'expected' => $expectedMessage, 'errors' => isset($observed['errors'][$lineNumber]) ? $observed['errors'][$lineNumber] : array(), 'warnings' => isset($observed['warnings'][$lineNumber]) ? $observed['warnings'][$lineNumber] : array())) . "\n");
+        }
         return $this->assertContains(
             $expectedMessage, $insteadMessagesString,
             "Expected error message '$expectedMessage' on line $lineNumber not found. Instead found: $insteadMessagesString."
@@ -137,6 +141,10 @@ class BaseSniffTest extends PHPUnit_Framework_TestCase
         }
 
         $insteadMessagesString = implode(', ', $insteadFoundMessages);
+        if (strpos($insteadMessagesString, $expectedMessage) === false) {
+            $observed = $this->showViolations($file);
+            fwrite(STDERR, 'MIGRATION_SAME ' . json_encode(array('case' => get_class($this) . '::' . $this->getName(), 'line' => $lineNumber, 'expected' => $expectedMessage, 'errors' => isset($observed['errors'][$lineNumber]) ? $observed['errors'][$lineNumber] : array(), 'warnings' => isset($observed['warnings'][$lineNumber]) ? $observed['warnings'][$lineNumber] : array())) . "\n");
+        }
         return $this->assertContains(
             $expectedMessage, $insteadMessagesString,
             "Expected warning message '$expectedMessage' on line $lineNumber not found. Instead found: $insteadMessagesString."
