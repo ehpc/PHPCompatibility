@@ -20,22 +20,22 @@ jobs:
           tools: composer:v2.2, phpunit:4.8
           coverage: none
       - name: Install legacy dependencies
-        id: legacy-deps
+        id: legacy_deps
         run: composer install --no-interaction --no-scripts --no-plugins
       - run: ln -s "$GITHUB_WORKSPACE" vendor/squizlabs/php_codesniffer/src/Standards/PHPCompatibility
       - name: Run all original sniff tests
         run: phpunit --configuration phpunit.xml Tests/Sniffs/PHP
       - name: Run upstream tests for migrated sniffs
-        if: ${{ !cancelled() && steps.legacy-deps.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.legacy_deps.outcome == 'success' }}
         run: phpunit --configuration phpunit-compat.xml
       - uses: shivammathur/setup-php@v2
-        if: ${{ !cancelled() && steps.legacy-deps.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.legacy_deps.outcome == 'success' }}
         with:
           php-version: "8.2"
           tools: composer:v2
           coverage: none
       - name: Audit the lock resolved on the legacy runtime
-        if: ${{ !cancelled() && steps.legacy-deps.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.legacy_deps.outcome == 'success' }}
         run: composer audit --locked --no-interaction
   coverage-offline:
     runs-on: ubuntu-22.04
