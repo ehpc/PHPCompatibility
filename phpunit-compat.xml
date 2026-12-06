@@ -20,6 +20,7 @@
       <file>Tests/ParameterValues/PregReplaceEModifierUnitTest.php</file>
       <file>Tests/Extensions/RemovedExtensionsUnitTest.php</file>
       <file>Tests/ParameterValues/RemovedHashAlgorithmsUnitTest.php</file>
+      <file>Tests/Operators/NewOperatorsUnitTest.php</file>
     </testsuite>
   </testsuites>
 </phpunit>
