@@ -61,10 +61,11 @@ class BaseSniffTest extends PHPUnit_Framework_TestCase
             $config = new \PHP_CodeSniffer\Config();
             $config->cache = false;
             $config->standards = array(dirname(__DIR__));
-            $config->sniffs = array();
+            $sniffs = array();
             foreach (array('DefaultTimezoneRequired', 'DeprecatedFunctions', 'DeprecatedIniDirectives', 'DeprecatedNewReference', 'ForbiddenBreakContinueVariableArguments', 'ForbiddenCallTimePassByReference', 'ForbiddenNamesAsInvokedFunctions', 'ForbiddenNames', 'LongArrays', 'NewClasses', 'NewFunctions', 'NewIniDirectives', 'NewKeywords', 'NewLanguageConstructs', 'NonStaticMagicMethods', 'ParameterShadowSuperGlobals', 'PregReplaceEModifier', 'RemovedExtensions', 'RemovedHashAlgorithms') as $sniff) {
-                $config->sniffs[] = 'PHPCompatibility.PHP.' . $sniff;
+                $sniffs[] = 'PHPCompatibility.PHP.' . $sniff;
             }
+            $config->sniffs = $sniffs;
             $config->ignored = array();
             $ruleset = new \PHP_CodeSniffer\Ruleset($config);
             $phpcsFile = new \PHP_CodeSniffer\Files\LocalFile($filename, $ruleset, $config);

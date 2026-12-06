@@ -45,11 +45,13 @@ jobs:
           coverage: xdebug
       - run: composer install --no-interaction --no-scripts --no-plugins
       - run: ln -s "$GITHUB_WORKSPACE" vendor/squizlabs/php_codesniffer/src/Standards/PHPCompatibility
-      - run: phpunit --configuration phpunit.xml.dist --coverage-clover "$RUNNER_TEMP/clover.xml" Tests/Classes/NewClassesUnitTest.php
+      - run: phpunit --configuration phpunit-coverage.xml --coverage-clover "$RUNNER_TEMP/clover.xml"
       - run: composer install --working-dir=tools/coverage --no-interaction --no-scripts --no-plugins
       - run: composer audit --working-dir=tools/coverage --locked --no-interaction
       - name: Exercise coverage upload configuration without sending data
-        run: tools/coverage/vendor/bin/php-coveralls --dry-run --coverage_clover "$RUNNER_TEMP/clover.xml" --verbose
+        run: |
+          mkdir -p build/logs
+          tools/coverage/vendor/bin/php-coveralls --dry-run --coverage_clover "$RUNNER_TEMP/clover.xml" --verbose
   modern-audit:
     runs-on: ubuntu-22.04
     steps:
