@@ -213,6 +213,15 @@ class NewKeywordsSniff extends AbstractNewFeatureSniff
     {
         $tokens    = $phpcsFile->getTokens();
         $tokenType = $tokens[$stackPtr]['type'];
+        // Older runtimes can expose backfilled token codes with an UNKNOWN type.
+        if ($tokenType === 'UNKNOWN') {
+            foreach ($this->newKeywords as $candidate => $versions) {
+                if (\defined($candidate) && constant($candidate) === $tokens[$stackPtr]['code']) {
+                    $tokenType = $candidate;
+                    break;
+                }
+            }
+        }
 
         // Allow for dealing with multi-token keywords, like "yield from".
         $end = $stackPtr;
