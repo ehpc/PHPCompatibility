@@ -160,8 +160,8 @@ class ForbiddenNamesSniff extends Sniff
     public function register()
     {
         $this->allowedModifiers           = Tokens::$scopeModifiers;
-        $target = $this->getTestVersion();
-        if ($target[0] !== null && $this->supportsBelow('8.2') === false) {
+        $target = \PHPCompatibility\PHPCSHelper::getConfigData('testVersion');
+        if ($target !== null && $this->supportsBelow('8.2') === false) {
             $this->allowedModifiers[\T_FINAL] = \T_FINAL;
         }
 
