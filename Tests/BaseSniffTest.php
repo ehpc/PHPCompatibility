@@ -90,6 +90,8 @@ class BaseSniffTest extends PHPUnit_Framework_TestCase
         $errors = $this->gatherErrors($file);
 
         if (!isset($errors[$lineNumber])) {
+            $other = $this->gatherWarnings($file);
+            fwrite(STDERR, 'MIGRATION_DIAGNOSTIC ' . json_encode(array('case' => get_class($this) . '::' . $this->getName(), 'line' => $lineNumber, 'expected' => $expectedMessage, 'alternate' => isset($other[$lineNumber]) ? $other[$lineNumber] : array())) . "\n");
             throw new Exception("Expected error '$expectedMessage' on line number $lineNumber, but none found.");
         }
 
@@ -121,6 +123,8 @@ class BaseSniffTest extends PHPUnit_Framework_TestCase
         $warnings = $this->gatherWarnings($file);
 
         if (!isset($warnings[$lineNumber])) {
+            $other = $this->gatherErrors($file);
+            fwrite(STDERR, 'MIGRATION_DIAGNOSTIC ' . json_encode(array('case' => get_class($this) . '::' . $this->getName(), 'line' => $lineNumber, 'expected' => $expectedMessage, 'alternate' => isset($other[$lineNumber]) ? $other[$lineNumber] : array())) . "\n");
             throw new Exception("Expected warning '$expectedMessage' on line number $lineNumber, but none found.");
         }
 
