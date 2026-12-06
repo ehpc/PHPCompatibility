@@ -1,25 +1,32 @@
 <?php
 /**
- * PHPCompatibility_Sniffs_PHP_NewLanguageConstructsSniff.
+ * PHPCompatibility, an external standard for PHP_CodeSniffer.
  *
- * PHP version 5.5
- *
- * @category  PHP
  * @package   PHPCompatibility
- * @author    Wim Godden <wim.godden@cu.be>
- * @copyright 2013 Cu.be Solutions bvba
+ * @copyright 2012-2019 PHPCompatibility Contributors
+ * @license   https://opensource.org/licenses/LGPL-3.0 LGPL3
+ * @link      https://github.com/PHPCompatibility/PHPCompatibility
  */
 
+namespace PHPCompatibility\Sniffs\PHP;
+
+use PHPCompatibility\AbstractNewFeatureSniff;
+use PHP_CodeSniffer_File as File;
+
 /**
- * PHPCompatibility_Sniffs_PHP_NewLanguageConstructsSniff.
+ * Detect use of new PHP language constructs.
  *
- * @category  PHP
- * @package   PHPCompatibility
- * @author    Wim Godden <wim.godden@cu.be>
- * @version   1.0.0
- * @copyright 2013 Cu.be Solutions bvba
+ * PHP version All
+ *
+ * @link https://wiki.php.net/rfc/namespaceseparator
+ * @link https://wiki.php.net/rfc/variadics
+ * @link https://wiki.php.net/rfc/argument_unpacking
+ *
+ * @since 5.6
+ * @since 7.1.0 Now extends the `AbstractNewFeatureSniff` instead of the base `Sniff` class..
+ * @since 9.0.0 Detection for new operator tokens has been moved to the `NewOperators` sniff.
  */
-class PHPCompatibility_Sniffs_PHP_NewLanguageConstructsSniff extends PHPCompatibility_Sniff
+class NewLanguageConstructsSniff extends AbstractNewFeatureSniff
 {
 
     /**
@@ -28,37 +35,28 @@ class PHPCompatibility_Sniffs_PHP_NewLanguageConstructsSniff extends PHPCompatib
      * The array lists : version number with false (not present) or true (present).
      * If's sufficient to list the first version where the keyword appears.
      *
-     * @var array(string => array(string => int|string|null))
+     * @since 5.6
+     *
+     * @var array(string => array(string => bool|string))
      */
     protected $newConstructs = array(
-                                        'T_NS_SEPARATOR' => array(
-                                            '5.2' => false,
-                                            '5.3' => true,
-                                            'description' => 'the \ operator (for namespaces)'
-                                        ),
-                                        'T_POW' => array(
-                                            '5.5' => false,
-                                            '5.6' => true,
-                                            'description' => 'power operator (**)'
-                                        ),
-                                        'T_POW_EQUAL' => array(
-                                            '5.5' => false,
-                                            '5.6' => true,
-                                            'description' => 'power assignment operator (**=)'
-                                        ),
-                                    );
-
-
-    /**
-     * If true, an error will be thrown; otherwise a warning.
-     *
-     * @var bool
-     */
-    protected $error = false;
+        'T_NS_SEPARATOR' => array(
+            '5.2' => false,
+            '5.3' => true,
+            'description' => 'the \ operator (for namespaces)',
+        ),
+        'T_ELLIPSIS' => array(
+            '5.5' => false,
+            '5.6' => true,
+            'description' => 'the ... spread operator',
+        ),
+    );
 
 
     /**
      * Returns an array of tokens this test wants to listen for.
+     *
+     * @since 5.6
      *
      * @return array
      */
@@ -66,68 +64,96 @@ class PHPCompatibility_Sniffs_PHP_NewLanguageConstructsSniff extends PHPCompatib
     {
         $tokens = array();
         foreach ($this->newConstructs as $token => $versions) {
-            if (defined($token)) {
-                $tokens[] = constant($token);
-            }
+            $tokens[] = constant($token);
         }
         return $tokens;
-
-    }//end register()
+    }
 
 
     /**
      * Processes this test, when one of its tokens is encountered.
      *
-     * @param PHP_CodeSniffer_File $phpcsFile The file being scanned.
-     * @param int                  $stackPtr  The position of the current token in
-     *                                        the stack passed in $tokens.
+     * @since 5.6
+     *
+     * @param \PHP_CodeSniffer_File $phpcsFile The file being scanned.
+     * @param int                   $stackPtr  The position of the current token in
+     *                                         the stack passed in $tokens.
      *
      * @return void
      */
-    public function process(PHP_CodeSniffer_File $phpcsFile, $stackPtr)
+    public function process(File $phpcsFile, $stackPtr)
     {
-        $tokens = $phpcsFile->getTokens();
-        $this->addError($phpcsFile, $stackPtr, $tokens[$stackPtr]['type']);
-    }//end process()
+        $tokens    = $phpcsFile->getTokens();
+        $tokenType = $tokens[$stackPtr]['type'];
+
+        $itemInfo = array(
+            'name' => $tokenType,
+        );
+        $this->handleFeature($phpcsFile, $stackPtr, $itemInfo);
+    }
 
 
     /**
-     * Generates the error or warning for this sniff.
+     * Get the relevant sub-array for a specific item from a multi-dimensional array.
      *
-     * @param PHP_CodeSniffer_File $phpcsFile The file being scanned.
-     * @param int                  $stackPtr  The position of the function
-     *                                        in the token array.
-     * @param string               $function  The name of the function.
+     * @since 7.1.0
      *
-     * @return void
+     * @param array $itemInfo Base information about the item.
+     *
+     * @return array Version and other information about the item.
      */
-    protected function addError($phpcsFile, $stackPtr, $keywordName, $pattern=null)
+    public function getItemArray(array $itemInfo)
     {
-        if ($pattern === null) {
-            $pattern = $keywordName;
-        }
+        return $this->newConstructs[$itemInfo['name']];
+    }
 
-        $error = '';
 
-        $this->error = false;
-        foreach ($this->newConstructs[$pattern] as $version => $present) {
-            if ($this->supportsBelow($version)) {
-                if ($present === false) {
-                    $this->error = true;
-                    $error .= 'not present in PHP version ' . $version . ' or earlier';
-                }
-            }
-        }
-        if (strlen($error) > 0) {
-            $error = $this->newConstructs[$keywordName]['description'] . ' is ' . $error;
+    /**
+     * Get an array of the non-PHP-version array keys used in a sub-array.
+     *
+     * @since 7.1.0
+     *
+     * @return array
+     */
+    protected function getNonVersionArrayKeys()
+    {
+        return array('description');
+    }
 
-            if ($this->error === true) {
-                $phpcsFile->addError($error, $stackPtr);
-            } else {
-                $phpcsFile->addWarning($error, $stackPtr);
-            }
-        }
 
-    }//end addError()
+    /**
+     * Retrieve the relevant detail (version) information for use in an error message.
+     *
+     * @since 7.1.0
+     *
+     * @param array $itemArray Version and other information about the item.
+     * @param array $itemInfo  Base information about the item.
+     *
+     * @return array
+     */
+    public function getErrorInfo(array $itemArray, array $itemInfo)
+    {
+        $errorInfo                = parent::getErrorInfo($itemArray, $itemInfo);
+        $errorInfo['description'] = $itemArray['description'];
 
-}//end class
+        return $errorInfo;
+    }
+
+
+    /**
+     * Allow for concrete child classes to filter the error data before it's passed to PHPCS.
+     *
+     * @since 7.1.0
+     *
+     * @param array $data      The error data array which was created.
+     * @param array $itemInfo  Base information about the item this error message applies to.
+     * @param array $errorInfo Detail information about an item this error message applies to.
+     *
+     * @return array
+     */
+    protected function filterErrorData(array $data, array $itemInfo, array $errorInfo)
+    {
+        $data[0] = $errorInfo['description'];
+        return $data;
+    }
+}

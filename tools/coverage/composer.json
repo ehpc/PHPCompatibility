@@ -1,0 +1,8 @@
+{
+  "name": "wimg/php-compatibility-coverage-tool",
+  "type": "project",
+  "require": {
+    "php": ">=7.4",
+    "php-coveralls/php-coveralls": "^2.9.1"
+  }
+}

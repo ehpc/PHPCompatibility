@@ -31,17 +31,7 @@ class BaseSniffTest extends PHPUnit_Framework_TestCase
      */
     protected function setUp()
     {
-        if (self::$phpcs === null) {
-            self::$phpcs = new PHP_CodeSniffer();
-        }
-
-        PHP_CodeSniffer::setConfigData('testVersion', null, true);
-        if (method_exists('PHP_CodeSniffer_CLI', 'setCommandLineValues')) { // For PHPCS 2.x
-            self::$phpcs->cli->setCommandLineValues(array('-p', '--colors'));
-        }
-
-        self::$phpcs->process(array(), __DIR__ . '/../');
-        self::$phpcs->setIgnorePatterns(array());
+        \PHP_CodeSniffer\Config::setConfigData('testVersion', null, true);
     }
 
     /**
@@ -51,8 +41,7 @@ class BaseSniffTest extends PHPUnit_Framework_TestCase
      */
     public function tearDown()
     {
-        // Reset any settingsStandard (targetPhpVersion)
-        self::$phpcs->cli->settingsStandard = array();
+        \PHP_CodeSniffer\Config::setConfigData('testVersion', null, true);
     }
 
     /**
@@ -64,18 +53,26 @@ class BaseSniffTest extends PHPUnit_Framework_TestCase
      */
     public function sniffFile($filename, $targetPhpVersion=null)
     {
-        if (null !== $targetPhpVersion) {
-            PHP_CodeSniffer::setConfigData('testVersion', $targetPhpVersion, true);
+        if ($targetPhpVersion !== null) {
+            \PHP_CodeSniffer\Config::setConfigData('testVersion', $targetPhpVersion, true);
         }
-
-        $filename = realpath(dirname(__FILE__)) . DIRECTORY_SEPARATOR . $filename;
+        $filename = realpath(dirname(__FILE__) . DIRECTORY_SEPARATOR . $filename);
         try {
-            $phpcsFile = self::$phpcs->processFile($filename);
+            $config = new \PHP_CodeSniffer\Config();
+            $config->cache = false;
+            $config->standards = array(dirname(__DIR__));
+            $config->sniffs = array();
+            foreach (array('DefaultTimezoneRequired', 'DeprecatedFunctions', 'DeprecatedIniDirectives', 'DeprecatedNewReference', 'ForbiddenBreakContinueVariableArguments', 'ForbiddenCallTimePassByReference', 'ForbiddenNamesAsInvokedFunctions', 'ForbiddenNames', 'LongArrays', 'NewClasses', 'NewFunctions', 'NewIniDirectives', 'NewKeywords', 'NewLanguageConstructs', 'NonStaticMagicMethods', 'ParameterShadowSuperGlobals', 'PregReplaceEModifier', 'RemovedExtensions', 'RemovedHashAlgorithms') as $sniff) {
+                $config->sniffs[] = 'PHPCompatibility.PHP.' . $sniff;
+            }
+            $config->ignored = array();
+            $ruleset = new \PHP_CodeSniffer\Ruleset($config);
+            $phpcsFile = new \PHP_CodeSniffer\Files\LocalFile($filename, $ruleset, $config);
+            $phpcsFile->process();
         } catch (Exception $e) {
             $this->fail('An unexpected exception has been caught: ' . $e->getMessage());
             return false;
         }
-
         return $phpcsFile;
     }
 
@@ -259,4 +256,3 @@ class BaseSniffTest extends PHPUnit_Framework_TestCase
         return $allWarnings;
     }
 }
-

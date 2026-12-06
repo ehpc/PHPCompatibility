@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="phpunit-bootstrap.php" colors="true">
+  <testsuites>
+    <testsuite name="Upstream implementations of original sniffs">
+      <file>Tests/FunctionUse/DeprecatedFunctionsUnitTest.php</file>
+      <file>Tests/IniDirectives/DeprecatedIniDirectivesUnitTest.php</file>
+      <file>Tests/Syntax/DeprecatedNewReferenceUnitTest.php</file>
+      <file>Tests/ControlStructures/ForbiddenBreakContinueVariableArgumentsUnitTest.php</file>
+      <file>Tests/Syntax/ForbiddenCallTimePassByReferenceUnitTest.php</file>
+      <file>Tests/Keywords/ForbiddenNamesAsInvokedFunctionsUnitTest.php</file>
+      <file>Tests/Keywords/ForbiddenNamesUnitTest.php</file>
+      <file>Tests/Variables/LongArraysUnitTest.php</file>
+      <file>Tests/Classes/NewClassesUnitTest.php</file>
+      <file>Tests/FunctionUse/NewFunctionsUnitTest.php</file>
+      <file>Tests/IniDirectives/NewIniDirectivesUnitTest.php</file>
+      <file>Tests/Keywords/NewKeywordsUnitTest.php</file>
+      <file>Tests/LanguageConstructs/NewLanguageConstructsUnitTest.php</file>
+      <file>Tests/FunctionDeclarations/NonStaticMagicMethodsUnitTest.php</file>
+      <file>Tests/FunctionDeclarations/ParameterShadowSuperGlobalsUnitTest.php</file>
+      <file>Tests/ParameterValues/PregReplaceEModifierUnitTest.php</file>
+      <file>Tests/Extensions/RemovedExtensionsUnitTest.php</file>
+      <file>Tests/ParameterValues/RemovedHashAlgorithmsUnitTest.php</file>
+    </testsuite>
+  </testsuites>
+</phpunit>
