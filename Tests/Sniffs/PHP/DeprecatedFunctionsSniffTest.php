@@ -24,7 +24,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 3, 'The use of function call_user_method is discouraged from PHP version 5.3; use call_user_func instead');
+        $this->assertError($file, 3, 'Function call_user_method() is deprecated since PHP 5.3 and removed since PHP 7.0; Use call_user_func() instead');
     }
 
     /**
@@ -36,7 +36,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 4, 'The use of function call_user_method_array is discouraged from PHP version 5.3; use call_user_func_array instead');
+        $this->assertError($file, 4, 'Function call_user_method_array() is deprecated since PHP 5.3 and removed since PHP 7.0; Use call_user_func_array() instead');
     }
 
     /**
@@ -71,7 +71,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 7, 'The use of function ereg is discouraged from PHP version 5.3');
+        $this->assertError($file, 7, 'Function ereg() is deprecated since PHP 5.3 and removed since PHP 7.0; Use preg_match() instead');
     }
 
     /**
@@ -83,7 +83,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 8, 'The use of function ereg_replace is discouraged from PHP version 5.3');
+        $this->assertError($file, 8, 'Function ereg_replace() is deprecated since PHP 5.3 and removed since PHP 7.0; Use preg_replace() instead');
     }
 
     /**
@@ -95,7 +95,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 9, 'The use of function eregi is discouraged from PHP version 5.3');
+        $this->assertError($file, 9, 'Function eregi() is deprecated since PHP 5.3 and removed since PHP 7.0; Use preg_match() instead');
     }
 
     /**
@@ -107,7 +107,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 10, 'The use of function eregi_replace is discouraged from PHP version 5.3');
+        $this->assertError($file, 10, 'Function eregi_replace() is deprecated since PHP 5.3 and removed since PHP 7.0; Use preg_replace() instead');
     }
 
     /**
@@ -131,7 +131,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 12, 'The use of function mcrypt_generic_end is discouraged from PHP version 5.4; use mcrypt_generic_deinit instead');
+        $this->assertError($file, 12, 'Function mcrypt_generic_end() is deprecated since PHP 5.3 and removed since PHP 7.0; Use mcrypt_generic_deinit() instead');
     }
 
     /**
@@ -143,7 +143,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 13, 'The use of function mysql_db_query is discouraged from PHP version 5.3; use mysql_select_db and mysql_query instead');
+        $this->assertError($file, 13, 'Function mysql_db_query() is deprecated since PHP 5.3 and removed since PHP 7.0; Use mysqli::select_db() and mysqli::query() instead');
     }
 
     /**
@@ -155,7 +155,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 14, 'The use of function mysql_escape_string is discouraged from PHP version 5.3; use mysql_real_escape_string instead');
+        $this->assertError($file, 14, 'Function mysql_escape_string() is deprecated since PHP 5.3 and removed since PHP 7.0; Use mysqli::real_escape_string() instead');
     }
 
     /**
@@ -167,7 +167,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 15, 'The use of function mysql_list_dbs is discouraged from PHP version 5.4');
+        $this->assertError($file, 15, 'Function mysql_list_dbs() is deprecated since PHP 5.4 and removed since PHP 7.0');
     }
 
     /**
@@ -263,7 +263,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 23, 'The use of function magic_quotes_runtime is discouraged from PHP version 5.3');
+        $this->assertError($file, 23, 'Function magic_quotes_runtime() is deprecated since PHP 5.3 and removed since PHP 7.0');
     }
 
     /**
@@ -323,7 +323,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 28, 'The use of function set_socket_blocking is discouraged from PHP version 5.3; use stream_set_blocking instead');
+        $this->assertError($file, 28, 'Function set_socket_blocking() is deprecated since PHP 5.3 and removed since PHP 7.0; Use stream_set_blocking() instead');
     }
 
     /**
@@ -335,7 +335,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 29, 'The use of function split is discouraged from PHP version 5.3; use preg_split instead');
+        $this->assertError($file, 29, 'Function split() is deprecated since PHP 5.3 and removed since PHP 7.0; Use preg_split() instead');
     }
 
     /**
@@ -347,7 +347,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 30, 'The use of function spliti is discouraged from PHP version 5.3; use preg_split instead');
+        $this->assertError($file, 30, 'Function spliti() is deprecated since PHP 5.3 and removed since PHP 7.0; Use preg_split() instead');
     }
 
     /**
@@ -359,7 +359,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 31, 'The use of function sql_regcase is discouraged from PHP version 5.3');
+        $this->assertError($file, 31, 'Function sql_regcase() is deprecated since PHP 5.3 and removed since PHP 7.0');
     }
 
     /**
@@ -419,7 +419,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 36, 'The use of function datefmt_set_timezone_id is discouraged from PHP version 5.5; use datefmt_set_timezone instead');
+        $this->assertError($file, 36, 'Function datefmt_set_timezone_id() is deprecated since PHP 5.5 and removed since PHP 7.0; Use IntlDateFormatter::setTimeZone() instead');
     }
 
     /**
@@ -431,7 +431,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 37, 'The use of function mcrypt_ecb is discouraged from PHP version 5.5');
+        $this->assertError($file, 37, 'Function mcrypt_ecb() is deprecated since PHP 5.5 and removed since PHP 7.0');
     }
 
     /**
@@ -443,7 +443,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 38, 'The use of function mcrypt_cbc is discouraged from PHP version 5.5');
+        $this->assertError($file, 38, 'Function mcrypt_cbc() is deprecated since PHP 5.5 and removed since PHP 7.0');
     }
 
     /**
@@ -455,7 +455,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 39, 'The use of function mcrypt_cfb is discouraged from PHP version 5.5');
+        $this->assertError($file, 39, 'Function mcrypt_cfb() is deprecated since PHP 5.5 and removed since PHP 7.0');
     }
 
     /**
@@ -467,7 +467,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 40, 'The use of function mcrypt_ofb is discouraged from PHP version 5.5');
+        $this->assertError($file, 40, 'Function mcrypt_ofb() is deprecated since PHP 5.5 and removed since PHP 7.0');
     }
 
     /**
@@ -1070,4 +1070,3 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
         $this->assertNoViolation($file, 19);
     }
 }
-
