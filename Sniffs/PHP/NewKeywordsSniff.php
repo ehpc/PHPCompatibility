@@ -282,8 +282,8 @@ class NewKeywordsSniff extends AbstractNewFeatureSniff
         if (($nextToken === false
                 || $tokens[$nextToken]['type'] !== 'T_OPEN_PARENTHESIS')
             && ($prevToken === false
-                || $tokens[$prevToken]['type'] !== 'T_CLASS'
-                || $tokens[$prevToken]['type'] !== 'T_INTERFACE')
+                || ($tokens[$prevToken]['type'] !== 'T_CLASS'
+                    && $tokens[$prevToken]['type'] !== 'T_INTERFACE'))
         ) {
             // Skip based on token scope condition.
             if (isset($this->newKeywords[$tokenType]['condition'])
