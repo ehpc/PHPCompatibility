@@ -166,6 +166,10 @@ class RemovedExtensionsSniff extends AbstractRemovedFeatureSniff
             '5.1' => true,
             'alternative' => null,
         ),
+        'pfpro_' => array(
+            '5.1' => true,
+            'alternative' => null,
+        ),
         'pfpro' => array(
             '5.1' => true,
             'alternative' => null,

@@ -162,7 +162,7 @@ class ForbiddenNamesSniff extends Sniff
         $target = \PHPCompatibility\PHPCSHelper::getConfigData('testVersion');
         // Preserve the historical unversioned check; explicit targets use upstream modifier rules.
         $this->allowedModifiers = $target === null ? array() : Tokens::$scopeModifiers;
-        if ($target !== null && $this->supportsBelow('8.2') === false) {
+        if ($target !== null) {
             $this->allowedModifiers[\T_FINAL] = \T_FINAL;
         }
 

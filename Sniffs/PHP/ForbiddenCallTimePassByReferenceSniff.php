@@ -231,6 +231,9 @@ class ForbiddenCallTimePassByReferenceSniff extends Sniff
             }
 
             if ($phpcsFile->isReference($tokenBefore) === false) {
+                if (\PHPCompatibility\PHPCSHelper::getConfigData('testVersion') !== null) {
+                    continue;
+                }
                 // Preserve the original check for global constants before an ampersand.
                 $beforeAmp = $phpcsFile->findPrevious(Tokens::$emptyTokens, ($tokenBefore - 1), $searchStartToken, true);
                 if ($beforeAmp === false || $tokens[$beforeAmp]['type'] !== 'T_STRING') {

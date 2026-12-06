@@ -14,7 +14,7 @@ Installation (method 1)
 * Install [PHP_CodeSniffer](http://pear.php.net/PHP_CodeSniffer) with `pear install PHP_CodeSniffer` (PHP_CodeSniffer 3.13.6 or later within the 3.x series and PHP 5.4 or later are required; the patched PHPCS release does not run on PHP 5.3 or earlier. Earlier PHP versions remain valid compatibility scan targets).
 * Checkout this repository as `PHPCompatibility` into the `PHP/CodeSniffer/Standards` directory.
 * Use the coding standard with `phpcs --standard=PHPCompatibility`
-* You can specify which PHP version you want to test against by specifying `--runtime-set testVersion 5.5`.
+* You can specify which PHP version you want to test against by specifying `--runtime-set testVersion 5.5`. Without an explicit target, the historical conservative reference and trait-name checks can report valid constructs; an explicit target uses the newer checks.
 
 Installation in Composer project (method 2)
 -------------------------------------------
