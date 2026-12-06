@@ -1,71 +1,79 @@
 <?php
 /**
- * PHPCompatibility_Sniffs_PHP_ParameterShadowSuperGlobalsSniff
+ * PHPCompatibility, an external standard for PHP_CodeSniffer.
  *
- * Discourages use of superglobals as parameters for functions.
- * 
+ * @package   PHPCompatibility
+ * @copyright 2012-2019 PHPCompatibility Contributors
+ * @license   https://opensource.org/licenses/LGPL-3.0 LGPL3
+ * @link      https://github.com/PHPCompatibility/PHPCompatibility
+ */
+
+namespace PHPCompatibility\Sniffs\PHP;
+
+use PHPCompatibility\Sniff;
+use PHPCompatibility\PHPCSHelper;
+use PHP_CodeSniffer_File as File;
+
+/**
+ * Detect the use of superglobals as parameters for functions, support for which was removed in PHP 5.4.
+ *
+ * {@internal List of superglobals is maintained in the parent class.}
+ *
  * PHP version 5.4
  *
- * @category   PHP
- * @package    PHPCompatibility
- * @author     Declan Kelly <declankelly90@gmail.com>
- * @copyright  2015 Declan Kelly
+ * @link https://www.php.net/manual/en/migration54.incompatible.php
+ *
+ * @since 7.0.0
  */
-class PHPCompatibility_Sniffs_PHP_ParameterShadowSuperGlobalsSniff implements PHP_CodeSniffer_Sniff {
-    /**
-     * List of superglobals as an array of strings.
-     */
-    protected $superglobals = array(
-        '$GLOBALS',
-        '$_SERVER',
-        '$_GET',
-        '$_POST',
-        '$_FILES',
-        '$_COOKIE',
-        '$_SESSION',
-        '$_REQUEST',
-        '$_ENV'
-    );
+class ParameterShadowSuperGlobalsSniff extends Sniff
+{
 
     /**
-     * Returns array of tokens, in this case array containing
-     * T_FUNCTION
+     * Register the tokens to listen for.
+     *
+     * @since 7.0.0
+     * @since 7.1.3 Allows for closures.
      *
      * @return array
      */
-    public function register() {
-        return array(T_FUNCTION);
+    public function register()
+    {
+        return array(
+            \T_FUNCTION,
+            \T_CLOSURE,
+        );
     }
 
     /**
      * Processes the test.
-     * 
-     * @param PHP_CodeSniffer_file $phpcsFile The file being scanned.
-     * @param int                  $stackPtr  The position of the current token
+     *
+     * @since 7.0.0
+     *
+     * @param \PHP_CodeSniffer_File $phpcsFile The file being scanned.
+     * @param int                   $stackPtr  The position of the current token.
      *
      * @return void
      */
-    public function process(PHP_CodeSniffer_File $phpcsFile, $stackPtr) {
-        if (
-            is_null(PHP_CodeSniffer::getConfigData('testVersion'))
-            ||
-            (
-                !is_null(PHP_CodeSniffer::getConfigData('testVersion'))
-                &&
-                version_compare(PHP_CodeSniffer::getConfigData('testVersion'), '5.4') >= 0
-            )
-        ) {
-            $tokens = $phpcsFile->getTokens();
-            $openBracket  = $tokens[$stackPtr]['parenthesis_opener'];
-            $closeBracket = $tokens[$stackPtr]['parenthesis_closer'];
+    public function process(File $phpcsFile, $stackPtr)
+    {
+        if ($this->supportsAbove('5.4') === false) {
+            return;
+        }
 
-            for ($i = ($openBracket + 1); $i < $closeBracket; $i++) {
-                $variable = $tokens[$i]['content'];
-                if (in_array($variable, $this->superglobals)) {
-                    $phpcsFile->addError("Parameter shadowing super global ($variable) causes fatal error since PHP 5.4", $i);
-                }
+        // Get all parameters from function signature.
+        $parameters = PHPCSHelper::getMethodParameters($phpcsFile, $stackPtr);
+        if (empty($parameters) || \is_array($parameters) === false) {
+            return;
+        }
+
+        foreach ($parameters as $param) {
+            if (isset($this->superglobals[$param['name']]) === true) {
+                $error     = 'Parameter shadowing super global (%s) causes fatal error since PHP 5.4';
+                $errorCode = $this->stringToErrorCode(substr($param['name'], 1)) . 'Found';
+                $data      = array($param['name']);
+
+                $phpcsFile->addError($error, $param['token'], $errorCode, $data);
             }
-            
         }
     }
 }

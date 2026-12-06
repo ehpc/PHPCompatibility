@@ -30,7 +30,6 @@ class NewConstructsSniffTest extends BaseSniffTest
     /**
      * testPow
      *
-     * @requires PHP 5.6
      * @return void
      */
     public function testPow()
@@ -43,7 +42,6 @@ class NewConstructsSniffTest extends BaseSniffTest
     /**
      * testPowEquals
      *
-     * @requires PHP 5.6
      * @return void
      */
     public function testPowEquals()

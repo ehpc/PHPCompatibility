@@ -53,11 +53,11 @@ class NonStaticMagicMethodsSniffTest extends BaseSniffTest
      */
     public function testClassWithPrivateMagicMethods()
     {
-        $this->assertError($this->_sniffFile, 24, "Magic methods must be public (since PHP 5.3)");
-        $this->assertError($this->_sniffFile, 25, "Magic methods must be public (since PHP 5.3)");
-        $this->assertError($this->_sniffFile, 26, "Magic methods must be public (since PHP 5.3)");
-        $this->assertError($this->_sniffFile, 27, "Magic methods must be public (since PHP 5.3)");
-        $this->assertError($this->_sniffFile, 28, "Magic methods must be public (since PHP 5.3)");
+        $this->assertError($this->_sniffFile, 24, "Visibility for magic method __get must be public. Found: private");
+        $this->assertError($this->_sniffFile, 25, "Visibility for magic method __set must be public. Found: private");
+        $this->assertError($this->_sniffFile, 26, "Visibility for magic method __isset must be public. Found: private");
+        $this->assertError($this->_sniffFile, 27, "Visibility for magic method __unset must be public. Found: private");
+        $this->assertError($this->_sniffFile, 28, "Visibility for magic method __call must be public. Found: private");
     }
 
     /**
@@ -67,11 +67,11 @@ class NonStaticMagicMethodsSniffTest extends BaseSniffTest
      */
     public function testClassWithProtectedMagicMethods()
     {
-        $this->assertError($this->_sniffFile, 33, "Magic methods must be public (since PHP 5.3)");
-        $this->assertError($this->_sniffFile, 34, "Magic methods must be public (since PHP 5.3)");
-        $this->assertError($this->_sniffFile, 35, "Magic methods must be public (since PHP 5.3)");
-        $this->assertError($this->_sniffFile, 36, "Magic methods must be public (since PHP 5.3)");
-        $this->assertError($this->_sniffFile, 37, "Magic methods must be public (since PHP 5.3)");
+        $this->assertError($this->_sniffFile, 33, "Visibility for magic method __get must be public. Found: protected");
+        $this->assertError($this->_sniffFile, 34, "Visibility for magic method __set must be public. Found: protected");
+        $this->assertError($this->_sniffFile, 35, "Visibility for magic method __isset must be public. Found: protected");
+        $this->assertError($this->_sniffFile, 36, "Visibility for magic method __unset must be public. Found: protected");
+        $this->assertError($this->_sniffFile, 37, "Visibility for magic method __call must be public. Found: protected");
     }
 
     /**
@@ -81,11 +81,11 @@ class NonStaticMagicMethodsSniffTest extends BaseSniffTest
      */
     public function testClassWithStaticMagicMethods()
     {
-        $this->assertError($this->_sniffFile, 42, "Magic methods cannot be static (since PHP 5.3)");
-        $this->assertError($this->_sniffFile, 43, "Magic methods cannot be static (since PHP 5.3)");
-        $this->assertError($this->_sniffFile, 44, "Magic methods cannot be static (since PHP 5.3)");
-        $this->assertError($this->_sniffFile, 45, "Magic methods cannot be static (since PHP 5.3)");
-        $this->assertError($this->_sniffFile, 46, "Magic methods cannot be static (since PHP 5.3)");
+        $this->assertError($this->_sniffFile, 42, "Magic method __get cannot be defined as static.");
+        $this->assertError($this->_sniffFile, 43, "Magic method __set cannot be defined as static.");
+        $this->assertError($this->_sniffFile, 44, "Magic method __isset cannot be defined as static.");
+        $this->assertError($this->_sniffFile, 45, "Magic method __unset cannot be defined as static.");
+        $this->assertError($this->_sniffFile, 46, "Magic method __call cannot be defined as static.");
     }
 
     /**
@@ -95,8 +95,8 @@ class NonStaticMagicMethodsSniffTest extends BaseSniffTest
      */
     public function testClassWithStaticPublicMagicMethod()
     {
-        $this->assertError($this->_sniffFile, 51, "Magic methods cannot be static (since PHP 5.3)");
-        $this->assertError($this->_sniffFile, 56, "Magic methods cannot be static (since PHP 5.3)");
+        $this->assertError($this->_sniffFile, 51, "Magic method __get cannot be defined as static.");
+        $this->assertError($this->_sniffFile, 56, "Magic method __get cannot be defined as static.");
     }
 
     /**
@@ -106,8 +106,8 @@ class NonStaticMagicMethodsSniffTest extends BaseSniffTest
      */
     public function testClassWithPrivateStaticMagicMethod()
     {
-        $this->assertError($this->_sniffFile, 61, "Magic methods must be public and cannot be static (since PHP 5.3)");
-        $this->assertError($this->_sniffFile, 66, "Magic methods must be public and cannot be static (since PHP 5.3)");
+        $this->assertError($this->_sniffFile, 61, "Visibility for magic method __get must be public. Found: private, Magic method __get cannot be defined as static.");
+        $this->assertError($this->_sniffFile, 66, "Visibility for magic method __get must be public. Found: private, Magic method __get cannot be defined as static.");
     }
 
     /**
@@ -117,8 +117,8 @@ class NonStaticMagicMethodsSniffTest extends BaseSniffTest
      */
     public function testClassWithProtectedStaticMagicMethod()
     {
-        $this->assertError($this->_sniffFile, 71, "Magic methods must be public and cannot be static (since PHP 5.3)");
-        $this->assertError($this->_sniffFile, 76, "Magic methods must be public and cannot be static (since PHP 5.3)");
+        $this->assertError($this->_sniffFile, 71, "Visibility for magic method __get must be public. Found: protected, Magic method __get cannot be defined as static.");
+        $this->assertError($this->_sniffFile, 76, "Visibility for magic method __get must be public. Found: protected, Magic method __get cannot be defined as static.");
     }
 
     /**
@@ -128,7 +128,7 @@ class NonStaticMagicMethodsSniffTest extends BaseSniffTest
      */
     public function testClassWithPrivateStaticMagicMethodAndWhitespace()
     {
-        $this->assertError($this->_sniffFile, 83, "Magic methods must be public and cannot be static (since PHP 5.3)");
+        $this->assertError($this->_sniffFile, 83, "Visibility for magic method __get must be public. Found: private, Magic method __get cannot be defined as static.");
     }
 
     /**
@@ -149,6 +149,6 @@ class NonStaticMagicMethodsSniffTest extends BaseSniffTest
      */
     public function testInterfaceWithPrivateMagicMethod()
     {
-        $this->assertError($this->_sniffFile, 109, "Magic methods must be public (since PHP 5.3)");
+        $this->assertError($this->_sniffFile, 109, "Visibility for magic method __get must be public. Found: private");
     }
 }

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="phpunit-bootstrap.php" colors="true" backupGlobals="true">
+    <testsuites>
+        <testsuite name="PHPCompatibility Utilities Tests">
+            <directory suffix="UnitTest.php">./Util/Tests/</directory>
+        </testsuite>
+        <testsuite name="PHPCompatibility Sniffs Tests">
+            <directory suffix="UnitTest.php">./Tests/</directory>
+        </testsuite>
+    </testsuites>
+
+    <filter>
+        <whitelist addUncoveredFilesFromWhitelist="true">
+            <file>./Sniff.php</file>
+            <directory>./Sniffs/</directory>
+        </whitelist>
+    </filter>
+
+    <logging>
+        <log type="coverage-clover" target="build/logs/clover.xml"/>
+    </logging>
+</phpunit>

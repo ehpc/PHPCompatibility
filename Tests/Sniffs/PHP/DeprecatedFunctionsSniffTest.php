@@ -24,7 +24,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 3, 'The use of function call_user_method is discouraged from PHP version 5.3; use call_user_func instead');
+        $this->assertError($file, 3, 'Function call_user_method() is deprecated since PHP 5.3 and removed since PHP 7.0; Use call_user_func() instead');
     }
 
     /**
@@ -36,7 +36,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 4, 'The use of function call_user_method_array is discouraged from PHP version 5.3; use call_user_func_array instead');
+        $this->assertError($file, 4, 'Function call_user_method_array() is deprecated since PHP 5.3 and removed since PHP 7.0; Use call_user_func_array() instead');
     }
 
     /**
@@ -47,7 +47,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     public function testDefineSyslogVariables()
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
-        $this->assertError($file, 5, 'The use of');
+        $this->assertError($file, 5, 'Function define_syslog_variables() is deprecated since PHP 5.3 and removed since PHP 5.4');
     }
 
     /**
@@ -59,7 +59,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 6, 'The use of function dl is discouraged from PHP version 5.3');
+        $this->assertWarning($file, 6, 'Function dl() is deprecated since PHP 5.3');
     }
 
     /**
@@ -71,7 +71,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 7, 'The use of function ereg is discouraged from PHP version 5.3');
+        $this->assertError($file, 7, 'Function ereg() is deprecated since PHP 5.3 and removed since PHP 7.0; Use preg_match() instead');
     }
 
     /**
@@ -83,7 +83,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 8, 'The use of function ereg_replace is discouraged from PHP version 5.3');
+        $this->assertError($file, 8, 'Function ereg_replace() is deprecated since PHP 5.3 and removed since PHP 7.0; Use preg_replace() instead');
     }
 
     /**
@@ -95,7 +95,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 9, 'The use of function eregi is discouraged from PHP version 5.3');
+        $this->assertError($file, 9, 'Function eregi() is deprecated since PHP 5.3 and removed since PHP 7.0; Use preg_match() instead');
     }
 
     /**
@@ -107,7 +107,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 10, 'The use of function eregi_replace is discouraged from PHP version 5.3');
+        $this->assertError($file, 10, 'Function eregi_replace() is deprecated since PHP 5.3 and removed since PHP 7.0; Use preg_replace() instead');
     }
 
     /**
@@ -119,7 +119,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertError($file, 11, 'The use of function import_request_variables is forbidden from PHP version 5.4');
+        $this->assertError($file, 11, 'Function import_request_variables() is deprecated since PHP 5.3 and removed since PHP 5.4');
     }
 
     /**
@@ -131,7 +131,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 12, 'The use of function mcrypt_generic_end is discouraged from PHP version 5.4; use mcrypt_generic_deinit instead');
+        $this->assertError($file, 12, 'Function mcrypt_generic_end() is deprecated since PHP 5.3 and removed since PHP 7.0; Use mcrypt_generic_deinit() instead');
     }
 
     /**
@@ -143,7 +143,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 13, 'The use of function mysql_db_query is discouraged from PHP version 5.3; use mysql_select_db and mysql_query instead');
+        $this->assertError($file, 13, 'Function mysql_db_query() is deprecated since PHP 5.3 and removed since PHP 7.0; Use mysqli::select_db() and mysqli::query() instead');
     }
 
     /**
@@ -155,7 +155,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 14, 'The use of function mysql_escape_string is discouraged from PHP version 5.3; use mysql_real_escape_string instead');
+        $this->assertError($file, 14, 'Function mysql_escape_string() is deprecated since PHP 5.3 and removed since PHP 7.0; Use mysqli::real_escape_string() instead');
     }
 
     /**
@@ -167,7 +167,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 15, 'The use of function mysql_list_dbs is discouraged from PHP version 5.4');
+        $this->assertError($file, 15, 'Function mysql_list_dbs() is deprecated since PHP 5.4 and removed since PHP 7.0');
     }
 
     /**
@@ -179,7 +179,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertError($file, 16, 'The use of function mysqli_bind_param is forbidden from PHP version 5.4; use mysqli_stmt_bind_param instead');
+        $this->assertError($file, 16, 'Function mysqli_bind_param() is deprecated since PHP 5.3 and removed since PHP 5.4; Use mysqli_stmt::bind_param() instead');
     }
 
     /**
@@ -191,7 +191,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertError($file, 17, 'The use of function mysqli_bind_result is forbidden from PHP version 5.4; use mysqli_stmt_bind_result instead');
+        $this->assertError($file, 17, 'Function mysqli_bind_result() is deprecated since PHP 5.3 and removed since PHP 5.4; Use mysqli_stmt::bind_result() instead');
     }
 
     /**
@@ -203,7 +203,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertError($file, 18, 'The use of function mysqli_client_encoding is forbidden from PHP version 5.4; use mysqli_character_set_name instead');
+        $this->assertError($file, 18, 'Function mysqli_client_encoding() is deprecated since PHP 5.3 and removed since PHP 5.4; Use mysqli::character_set_name() instead');
     }
 
     /**
@@ -215,7 +215,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertError($file, 19, 'The use of function mysqli_fetch is forbidden from PHP version 5.4; use mysqli_stmt_fetch instead');
+        $this->assertError($file, 19, 'Function mysqli_fetch() is deprecated since PHP 5.3 and removed since PHP 5.4; Use mysqli_stmt::fetch() instead');
     }
 
     /**
@@ -227,7 +227,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertError($file, 20, 'The use of function mysqli_param_count is forbidden from PHP version 5.4; use mysqli_stmt_param_count instead');
+        $this->assertError($file, 20, 'Function mysqli_param_count() is deprecated since PHP 5.3 and removed since PHP 5.4; Use mysqli_stmt_param_count() instead');
     }
 
     /**
@@ -239,7 +239,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertError($file, 21, 'The use of function mysqli_get_metadata is forbidden from PHP version 5.4; use mysqli_stmt_result_metadata instead');
+        $this->assertError($file, 21, 'Function mysqli_get_metadata() is deprecated since PHP 5.3 and removed since PHP 5.4; Use mysqli_stmt::result_metadata() instead');
     }
 
     /**
@@ -251,7 +251,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertError($file, 22, 'The use of function mysqli_send_long_data is forbidden from PHP version 5.4; use mysqli_stmt_send_long_data instead');
+        $this->assertError($file, 22, 'Function mysqli_send_long_data() is deprecated since PHP 5.3 and removed since PHP 5.4; Use mysqli_stmt::send_long_data() instead');
     }
 
     /**
@@ -263,7 +263,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 23, 'The use of function magic_quotes_runtime is discouraged from PHP version 5.3');
+        $this->assertError($file, 23, 'Function magic_quotes_runtime() is deprecated since PHP 5.3 and removed since PHP 7.0');
     }
 
     /**
@@ -275,7 +275,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertError($file, 24, 'The use of function session_register is discouraged from PHP version 5.3 and forbidden from PHP version 5.4; use $_SESSION instead');
+        $this->assertError($file, 24, 'Function session_register() is deprecated since PHP 5.3 and removed since PHP 5.4; Use $_SESSION instead');
     }
 
     /**
@@ -287,7 +287,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertError($file, 25, 'The use of function session_unregister is discouraged from PHP version 5.3 and forbidden from PHP version 5.4; use $_SESSION instead');
+        $this->assertError($file, 25, 'Function session_unregister() is deprecated since PHP 5.3 and removed since PHP 5.4; Use $_SESSION instead');
     }
 
     /**
@@ -299,7 +299,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertError($file, 26, 'The use of function session_is_registered is discouraged from PHP version 5.3 and forbidden from PHP version 5.4; use $_SESSION instead');
+        $this->assertError($file, 26, 'Function session_is_registered() is deprecated since PHP 5.3 and removed since PHP 5.4; Use $_SESSION instead');
     }
 
     /**
@@ -311,7 +311,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertError($file, 27, 'The use of function set_magic_quotes_runtime is discouraged from PHP version 5.3 and forbidden from PHP version 5.4');
+        $this->assertError($file, 27, 'Function set_magic_quotes_runtime() is deprecated since PHP 5.3 and removed since PHP 7.0');
     }
 
     /**
@@ -323,7 +323,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 28, 'The use of function set_socket_blocking is discouraged from PHP version 5.3; use stream_set_blocking instead');
+        $this->assertError($file, 28, 'Function set_socket_blocking() is deprecated since PHP 5.3 and removed since PHP 7.0; Use stream_set_blocking() instead');
     }
 
     /**
@@ -335,7 +335,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 29, 'The use of function split is discouraged from PHP version 5.3; use preg_split instead');
+        $this->assertError($file, 29, 'Function split() is deprecated since PHP 5.3 and removed since PHP 7.0; Use preg_split() instead');
     }
 
     /**
@@ -347,7 +347,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 30, 'The use of function spliti is discouraged from PHP version 5.3; use preg_split instead');
+        $this->assertError($file, 30, 'Function spliti() is deprecated since PHP 5.3 and removed since PHP 7.0; Use preg_split() instead');
     }
 
     /**
@@ -359,7 +359,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 31, 'The use of function sql_regcase is discouraged from PHP version 5.3');
+        $this->assertError($file, 31, 'Function sql_regcase() is deprecated since PHP 5.3 and removed since PHP 7.0');
     }
 
     /**
@@ -371,7 +371,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertError($file, 32, 'The use of function php_logo_guid is forbidden from PHP version 5.5');
+        $this->assertError($file, 32, 'Function php_logo_guid() is removed since PHP 5.5');
     }
 
     /**
@@ -383,7 +383,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertError($file, 33, 'The use of function php_egg_logo_guid is forbidden from PHP version 5.5');
+        $this->assertError($file, 33, 'Function php_egg_logo_guid() is removed since PHP 5.5');
     }
 
     /**
@@ -395,7 +395,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertError($file, 34, 'The use of function php_real_logo_guid is forbidden from PHP version 5.5');
+        $this->assertError($file, 34, 'Function php_real_logo_guid() is removed since PHP 5.5');
     }
 
     /**
@@ -407,7 +407,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertError($file, 35, 'The use of function zend_logo_guid is forbidden from PHP version 5.5');
+        $this->assertError($file, 35, 'Function zend_logo_guid() is removed since PHP 5.5');
     }
 
     /**
@@ -419,7 +419,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 36, 'The use of function datefmt_set_timezone_id is discouraged from PHP version 5.5; use datefmt_set_timezone instead');
+        $this->assertError($file, 36, 'Function datefmt_set_timezone_id() is deprecated since PHP 5.5 and removed since PHP 7.0; Use IntlDateFormatter::setTimeZone() instead');
     }
 
     /**
@@ -431,7 +431,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 37, 'The use of function mcrypt_ecb is discouraged from PHP version 5.5');
+        $this->assertError($file, 37, 'Function mcrypt_ecb() is deprecated since PHP 5.5 and removed since PHP 7.0');
     }
 
     /**
@@ -443,7 +443,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 38, 'The use of function mcrypt_cbc is discouraged from PHP version 5.5');
+        $this->assertError($file, 38, 'Function mcrypt_cbc() is deprecated since PHP 5.5 and removed since PHP 7.0');
     }
 
     /**
@@ -455,7 +455,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 39, 'The use of function mcrypt_cfb is discouraged from PHP version 5.5');
+        $this->assertError($file, 39, 'Function mcrypt_cfb() is deprecated since PHP 5.5 and removed since PHP 7.0');
     }
 
     /**
@@ -467,7 +467,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 40, 'The use of function mcrypt_ofb is discouraged from PHP version 5.5');
+        $this->assertError($file, 40, 'Function mcrypt_ofb() is deprecated since PHP 5.5 and removed since PHP 7.0');
     }
 
     /**
@@ -479,7 +479,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 41, 'The use of function ocibindbyname is discouraged from PHP version 5.4; use oci_bind_by_name instead');
+        $this->assertWarning($file, 41, 'Function ocibindbyname() is deprecated since PHP 5.4; Use oci_bind_by_name() instead');
     }
 
     /**
@@ -491,7 +491,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 42, 'The use of function ocicancel is discouraged from PHP version 5.4; use oci_cancel instead');
+        $this->assertWarning($file, 42, 'Function ocicancel() is deprecated since PHP 5.4; Use oci_cancel() instead');
     }
 
     /**
@@ -503,7 +503,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 43, 'The use of function ocicloselob is discouraged from PHP version 5.4; use OCI-Lob::close instead');
+        $this->assertWarning($file, 43, 'Function ocicloselob() is deprecated since PHP 5.4; Use OCI-Lob::close() instead');
     }
 
     /**
@@ -515,7 +515,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 44, 'The use of function ocicollappend is discouraged from PHP version 5.4; use OCI-Collection::append instead');
+        $this->assertWarning($file, 44, 'Function ocicollappend() is deprecated since PHP 5.4; Use OCI-Collection::append() instead');
     }
 
     /**
@@ -527,7 +527,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 45, 'The use of function ocicollassign is discouraged from PHP version 5.4; use OCI-Collection::assign instead');
+        $this->assertWarning($file, 45, 'Function ocicollassign() is deprecated since PHP 5.4; Use OCI-Collection::assign() instead');
     }
 
     /**
@@ -539,7 +539,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 46, 'The use of function ocicollassignelem is discouraged from PHP version 5.4; use OCI-Collection::assignElem instead');
+        $this->assertWarning($file, 46, 'Function ocicollassignelem() is deprecated since PHP 5.4; Use OCI-Collection::assignElem() instead');
     }
 
     /**
@@ -551,7 +551,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 47, 'The use of function ocicollgetelem is discouraged from PHP version 5.4; use OCI-Collection::getElem instead');
+        $this->assertWarning($file, 47, 'Function ocicollgetelem() is deprecated since PHP 5.4; Use OCI-Collection::getElem() instead');
     }
 
     /**
@@ -563,7 +563,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 48, 'The use of function ocicollmax is discouraged from PHP version 5.4; use OCI-Collection::max instead');
+        $this->assertWarning($file, 48, 'Function ocicollmax() is deprecated since PHP 5.4; Use OCI-Collection::max() instead');
     }
 
     /**
@@ -575,7 +575,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 49, 'The use of function ocicollsize is discouraged from PHP version 5.4; use OCI-Collection::size instead');
+        $this->assertWarning($file, 49, 'Function ocicollsize() is deprecated since PHP 5.4; Use OCI-Collection::size() instead');
     }
 
     /**
@@ -587,7 +587,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 50, 'The use of function ocicolltrim is discouraged from PHP version 5.4; use OCI-Collection::trim instead');
+        $this->assertWarning($file, 50, 'Function ocicolltrim() is deprecated since PHP 5.4; Use OCI-Collection::trim() instead');
     }
 
     /**
@@ -599,7 +599,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 51, 'The use of function ocicolumnisnull is discouraged from PHP version 5.4; use oci_field_is_null instead');
+        $this->assertWarning($file, 51, 'Function ocicolumnisnull() is deprecated since PHP 5.4; Use oci_field_is_null() instead');
     }
 
     /**
@@ -611,7 +611,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 52, 'The use of function ocicolumnname is discouraged from PHP version 5.4; use oci_field_name instead');
+        $this->assertWarning($file, 52, 'Function ocicolumnname() is deprecated since PHP 5.4; Use oci_field_name() instead');
     }
 
     /**
@@ -623,7 +623,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 53, 'The use of function ocicolumnprecision is discouraged from PHP version 5.4; use oci_field_precision instead');
+        $this->assertWarning($file, 53, 'Function ocicolumnprecision() is deprecated since PHP 5.4; Use oci_field_precision() instead');
     }
 
     /**
@@ -635,7 +635,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 54, 'The use of function ocicolumnscale is discouraged from PHP version 5.4; use oci_field_scale instead');
+        $this->assertWarning($file, 54, 'Function ocicolumnscale() is deprecated since PHP 5.4; Use oci_field_scale() instead');
     }
 
     /**
@@ -647,7 +647,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 55, 'The use of function ocicolumnsize is discouraged from PHP version 5.4; use oci_field_size instead');
+        $this->assertWarning($file, 55, 'Function ocicolumnsize() is deprecated since PHP 5.4; Use oci_field_size() instead');
     }
 
     /**
@@ -659,7 +659,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 56, 'The use of function ocicolumntype is discouraged from PHP version 5.4; use oci_field_type instead');
+        $this->assertWarning($file, 56, 'Function ocicolumntype() is deprecated since PHP 5.4; Use oci_field_type() instead');
     }
 
     /**
@@ -671,7 +671,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 57, 'The use of function ocicolumntyperaw is discouraged from PHP version 5.4; use oci_field_type_raw instead');
+        $this->assertWarning($file, 57, 'Function ocicolumntyperaw() is deprecated since PHP 5.4; Use oci_field_type_raw() instead');
     }
 
     /**
@@ -683,7 +683,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 58, 'The use of function ocicommit is discouraged from PHP version 5.4; use oci_commit instead');
+        $this->assertWarning($file, 58, 'Function ocicommit() is deprecated since PHP 5.4; Use oci_commit() instead');
     }
 
     /**
@@ -695,7 +695,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 59, 'The use of function ocidefinebyname is discouraged from PHP version 5.4; use oci_define_by_name instead');
+        $this->assertWarning($file, 59, 'Function ocidefinebyname() is deprecated since PHP 5.4; Use oci_define_by_name() instead');
     }
 
     /**
@@ -707,7 +707,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 60, 'The use of function ocierror is discouraged from PHP version 5.4; use oci_error instead');
+        $this->assertWarning($file, 60, 'Function ocierror() is deprecated since PHP 5.4; Use oci_error() instead');
     }
 
     /**
@@ -719,7 +719,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 61, 'The use of function ociexecute is discouraged from PHP version 5.4; use oci_execute instead');
+        $this->assertWarning($file, 61, 'Function ociexecute() is deprecated since PHP 5.4; Use oci_execute() instead');
     }
 
     /**
@@ -731,7 +731,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 62, 'The use of function ocifetch is discouraged from PHP version 5.4; use oci_fetch instead');
+        $this->assertWarning($file, 62, 'Function ocifetch() is deprecated since PHP 5.4; Use oci_fetch() instead');
     }
 
     /**
@@ -743,7 +743,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 63, 'The use of function ocifetchinto is discouraged from PHP version 5.4');
+        $this->assertWarning($file, 63, 'Function ocifetchinto() is deprecated since PHP 5.4');
     }
 
     /**
@@ -755,7 +755,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 64, 'The use of function ocifetchstatement is discouraged from PHP version 5.4; use oci_fetch_all instead');
+        $this->assertWarning($file, 64, 'Function ocifetchstatement() is deprecated since PHP 5.4; Use oci_fetch_all() instead');
     }
 
     /**
@@ -767,7 +767,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 65, 'The use of function ocifreecollection is discouraged from PHP version 5.4; use OCI-Collection::free instead');
+        $this->assertWarning($file, 65, 'Function ocifreecollection() is deprecated since PHP 5.4; Use OCI-Collection::free() instead');
     }
 
     /**
@@ -779,7 +779,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 66, 'The use of function ocifreecursor is discouraged from PHP version 5.4; use oci_free_statement instead');
+        $this->assertWarning($file, 66, 'Function ocifreecursor() is deprecated since PHP 5.4; Use oci_free_statement() instead');
     }
 
     /**
@@ -791,7 +791,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 67, 'The use of function ocifreedesc is discouraged from PHP version 5.4; use OCI-Lob::free instead');
+        $this->assertWarning($file, 67, 'Function ocifreedesc() is deprecated since PHP 5.4; Use OCI-Lob::free() instead');
     }
 
     /**
@@ -803,7 +803,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 68, 'The use of function ocifreestatement is discouraged from PHP version 5.4; use oci_free_statement instead');
+        $this->assertWarning($file, 68, 'Function ocifreestatement() is deprecated since PHP 5.4; Use oci_free_statement() instead');
     }
 
     /**
@@ -815,7 +815,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 69, 'The use of function ociinternaldebug is discouraged from PHP version 5.4; use oci_internal_debug instead');
+        $this->assertWarning($file, 69, 'Function ociinternaldebug() is deprecated since PHP 5.4; Use oci_internal_debug() instead');
     }
 
     /**
@@ -827,7 +827,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 70, 'The use of function ociloadlob is discouraged from PHP version 5.4; use OCI-Lob::load instead');
+        $this->assertWarning($file, 70, 'Function ociloadlob() is deprecated since PHP 5.4; Use OCI-Lob::load() instead');
     }
 
     /**
@@ -839,7 +839,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 71, 'The use of function ocilogoff is discouraged from PHP version 5.4; use oci_close instead');
+        $this->assertWarning($file, 71, 'Function ocilogoff() is deprecated since PHP 5.4; Use oci_close() instead');
     }
 
     /**
@@ -851,7 +851,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 72, 'The use of function ocilogon is discouraged from PHP version 5.4; use oci_connect instead');
+        $this->assertWarning($file, 72, 'Function ocilogon() is deprecated since PHP 5.4; Use oci_connect() instead');
     }
 
     /**
@@ -863,7 +863,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 73, 'The use of function ocinewcollection is discouraged from PHP version 5.4; use oci_new_collection instead');
+        $this->assertWarning($file, 73, 'Function ocinewcollection() is deprecated since PHP 5.4; Use oci_new_collection() instead');
     }
 
     /**
@@ -875,7 +875,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 74, 'The use of function ocinewcursor is discouraged from PHP version 5.4; use oci_new_cursor instead');
+        $this->assertWarning($file, 74, 'Function ocinewcursor() is deprecated since PHP 5.4; Use oci_new_cursor() instead');
     }
 
     /**
@@ -887,7 +887,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 75, 'The use of function ocinewdescriptor is discouraged from PHP version 5.4; use oci_new_descriptor instead');
+        $this->assertWarning($file, 75, 'Function ocinewdescriptor() is deprecated since PHP 5.4; Use oci_new_descriptor() instead');
     }
 
     /**
@@ -899,7 +899,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 76, 'The use of function ocinlogon is discouraged from PHP version 5.4; use oci_new_connect instead');
+        $this->assertWarning($file, 76, 'Function ocinlogon() is deprecated since PHP 5.4; Use oci_new_connect() instead');
     }
 
     /**
@@ -911,7 +911,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 77, 'The use of function ocinumcols is discouraged from PHP version 5.4; use oci_num_fields instead');
+        $this->assertWarning($file, 77, 'Function ocinumcols() is deprecated since PHP 5.4; Use oci_num_fields() instead');
     }
 
     /**
@@ -923,7 +923,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 78, 'The use of function ociparse is discouraged from PHP version 5.4; use oci_parse instead');
+        $this->assertWarning($file, 78, 'Function ociparse() is deprecated since PHP 5.4; Use oci_parse() instead');
     }
 
     /**
@@ -935,7 +935,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 79, 'The use of function ociplogon is discouraged from PHP version 5.4; use oci_pconnect instead');
+        $this->assertWarning($file, 79, 'Function ociplogon() is deprecated since PHP 5.4; Use oci_pconnect() instead');
     }
 
     /**
@@ -947,7 +947,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 80, 'The use of function ociresult is discouraged from PHP version 5.4; use oci_result instead');
+        $this->assertWarning($file, 80, 'Function ociresult() is deprecated since PHP 5.4; Use oci_result() instead');
     }
 
     /**
@@ -959,7 +959,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 81, 'The use of function ocirollback is discouraged from PHP version 5.4; use oci_rollback instead');
+        $this->assertWarning($file, 81, 'Function ocirollback() is deprecated since PHP 5.4; Use oci_rollback() instead');
     }
 
     /**
@@ -971,7 +971,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 82, 'The use of function ocirowcount is discouraged from PHP version 5.4; use oci_num_rows instead');
+        $this->assertWarning($file, 82, 'Function ocirowcount() is deprecated since PHP 5.4; Use oci_num_rows() instead');
     }
 
     /**
@@ -983,7 +983,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 83, 'The use of function ocisavelob is discouraged from PHP version 5.4; use OCI-Lob::save instead');
+        $this->assertWarning($file, 83, 'Function ocisavelob() is deprecated since PHP 5.4; Use OCI-Lob::save() instead');
     }
 
     /**
@@ -995,7 +995,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 84, 'The use of function ocisavelobfile is discouraged from PHP version 5.4; use OCI-Lob::import instead');
+        $this->assertWarning($file, 84, 'Function ocisavelobfile() is deprecated since PHP 5.4; Use OCI-Lob::import() instead');
     }
 
     /**
@@ -1007,7 +1007,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 85, 'The use of function ociserverversion is discouraged from PHP version 5.4; use oci_server_version instead');
+        $this->assertWarning($file, 85, 'Function ociserverversion() is deprecated since PHP 5.4; Use oci_server_version() instead');
     }
 
     /**
@@ -1019,7 +1019,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 86, 'The use of function ocisetprefetch is discouraged from PHP version 5.4; use oci_set_prefetch instead');
+        $this->assertWarning($file, 86, 'Function ocisetprefetch() is deprecated since PHP 5.4; Use oci_set_prefetch() instead');
     }
 
     /**
@@ -1031,7 +1031,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 87, 'The use of function ocistatementtype is discouraged from PHP version 5.4; use oci_statement_type instead');
+        $this->assertWarning($file, 87, 'Function ocistatementtype() is deprecated since PHP 5.4; Use oci_statement_type() instead');
     }
 
     /**
@@ -1043,7 +1043,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 88, 'The use of function ociwritelobtofile is discouraged from PHP version 5.4; use OCI-Lob::export instead');
+        $this->assertWarning($file, 88, 'Function ociwritelobtofile() is deprecated since PHP 5.4; Use OCI-Lob::export() instead');
     }
 
     /**
@@ -1055,7 +1055,7 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_functions.php');
 
-        $this->assertWarning($file, 89, 'The use of function ociwritetemporarylob is discouraged from PHP version 5.4; use OCI-Lob::writeTemporary instead');
+        $this->assertWarning($file, 89, 'Function ociwritetemporarylob() is deprecated since PHP 5.4; Use OCI-Lob::writeTemporary() instead');
     }
 
     /**
@@ -1065,9 +1065,10 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
      */
     public function testSettingTestVersion()
     {
-        $file = $this->sniffFile('sniff-examples/deprecated_functions.php', '5.3');
-
+        $file = $this->sniffFile('sniff-examples/deprecated_functions.php', '5.2');
         $this->assertNoViolation($file, 19);
+
+        $file = $this->sniffFile('sniff-examples/deprecated_functions.php', '5.3');
+        $this->assertWarning($file, 19, 'Function mysqli_fetch() is deprecated since PHP 5.3; Use mysqli_stmt::fetch() instead');
     }
 }
-

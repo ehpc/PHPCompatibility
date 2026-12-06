@@ -41,7 +41,7 @@ class LongArraysSniffTest extends BaseSniffTest
      */
     public function testHttpPostVars()
     {
-        $this->assertWarning($this->_sniffFile, 3, "The use of long predefined variables has been deprecated in 5.3 and removed in 5.4; Found '\$HTTP_POST_VARS'");
+        $this->assertError($this->_sniffFile, 3, "Global variable '\$HTTP_POST_VARS' is deprecated since PHP 5.3 and removed since PHP 5.4; Use \$_POST instead");
     }
 
     /**
@@ -51,7 +51,7 @@ class LongArraysSniffTest extends BaseSniffTest
      */
     public function testHttpGetVars()
     {
-        $this->assertWarning($this->_sniffFile, 4, "The use of long predefined variables has been deprecated in 5.3 and removed in 5.4; Found '\$HTTP_GET_VARS'");
+        $this->assertError($this->_sniffFile, 4, "Global variable '\$HTTP_GET_VARS' is deprecated since PHP 5.3 and removed since PHP 5.4; Use \$_GET instead");
     }
 
     /**
@@ -61,7 +61,7 @@ class LongArraysSniffTest extends BaseSniffTest
      */
     public function testHttpEnvVars()
     {
-        $this->assertWarning($this->_sniffFile, 5, "The use of long predefined variables has been deprecated in 5.3 and removed in 5.4; Found '\$HTTP_ENV_VARS'");
+        $this->assertError($this->_sniffFile, 5, "Global variable '\$HTTP_ENV_VARS' is deprecated since PHP 5.3 and removed since PHP 5.4; Use \$_ENV instead");
     }
 
     /**
@@ -71,7 +71,7 @@ class LongArraysSniffTest extends BaseSniffTest
      */
     public function testHttpServerVars()
     {
-        $this->assertWarning($this->_sniffFile, 6, "The use of long predefined variables has been deprecated in 5.3 and removed in 5.4; Found '\$HTTP_SERVER_VARS'");
+        $this->assertError($this->_sniffFile, 6, "Global variable '\$HTTP_SERVER_VARS' is deprecated since PHP 5.3 and removed since PHP 5.4; Use \$_SERVER instead");
     }
 
     /**
@@ -81,7 +81,7 @@ class LongArraysSniffTest extends BaseSniffTest
      */
     public function testHttpCookieVars()
     {
-        $this->assertWarning($this->_sniffFile, 7, "The use of long predefined variables has been deprecated in 5.3 and removed in 5.4; Found '\$HTTP_COOKIE_VARS'");
+        $this->assertError($this->_sniffFile, 7, "Global variable '\$HTTP_COOKIE_VARS' is deprecated since PHP 5.3 and removed since PHP 5.4; Use \$_COOKIE instead");
     }
 
     /**
@@ -91,7 +91,7 @@ class LongArraysSniffTest extends BaseSniffTest
      */
     public function testHttpSessionVars()
     {
-        $this->assertWarning($this->_sniffFile, 8, "The use of long predefined variables has been deprecated in 5.3 and removed in 5.4; Found '\$HTTP_SESSION_VARS'");
+        $this->assertError($this->_sniffFile, 8, "Global variable '\$HTTP_SESSION_VARS' is deprecated since PHP 5.3 and removed since PHP 5.4; Use \$_SESSION instead");
     }
 
     /**
@@ -101,7 +101,7 @@ class LongArraysSniffTest extends BaseSniffTest
      */
     public function testHttpPostFiles()
     {
-        $this->assertWarning($this->_sniffFile, 9, "The use of long predefined variables has been deprecated in 5.3 and removed in 5.4; Found '\$HTTP_POST_FILES'");
+        $this->assertError($this->_sniffFile, 9, "Global variable '\$HTTP_POST_FILES' is deprecated since PHP 5.3 and removed since PHP 5.4; Use \$_FILES instead");
     }
 
     /**
@@ -115,6 +115,6 @@ class LongArraysSniffTest extends BaseSniffTest
         $this->assertNoViolation($file, 3);
 
         $file = $this->sniffFile('sniff-examples/long_arrays.php', '5.3');
-        $this->assertWarning($file, 3, "The use of long predefined variables has been deprecated in 5.3 and removed in 5.4; Found '\$HTTP_POST_VARS'");
+        $this->assertWarning($file, 3, "Global variable '\$HTTP_POST_VARS' is deprecated since PHP 5.3; Use \$_POST instead");
     }
 }

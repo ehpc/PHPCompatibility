@@ -11,10 +11,10 @@ This is a set of sniffs for [PHP_CodeSniffer](http://pear.php.net/PHP_CodeSniffe
 Installation (method 1)
 -----------------------
 
-* Install [PHP_CodeSniffer](http://pear.php.net/PHP_CodeSniffer) with `pear install PHP_CodeSniffer` (PHP_CodeSniffer 1.5.1 or later is required for full support, notices may be thrown on older versions).
+* Install [PHP_CodeSniffer](http://pear.php.net/PHP_CodeSniffer) with `pear install PHP_CodeSniffer` (PHP_CodeSniffer 3.13.6 or later within the 3.x series and PHP 5.4 or later are required; the patched PHPCS release does not run on PHP 5.3 or earlier. Earlier PHP versions remain valid compatibility scan targets).
 * Checkout this repository as `PHPCompatibility` into the `PHP/CodeSniffer/Standards` directory.
 * Use the coding standard with `phpcs --standard=PHPCompatibility`
-* You can specify which PHP version you want to test against by specifying `--runtime-set testVersion 5.5`.
+* You can specify which PHP version you want to test against by specifying `--runtime-set testVersion 5.5`. Without an explicit target, the historical conservative reference and trait-name checks can report valid constructs; an explicit target uses the newer checks.
 
 Installation in Composer project (method 2)
 -------------------------------------------
@@ -76,4 +76,4 @@ on the sniffs, the following installation steps are required.
 
 License
 -------
-This code is released under the GNU Lesser General Public License (LGPL). For more information, visit http://www.gnu.org/copyleft/lesser.html
+This code is released under the GNU Lesser General Public License (LGPL). For more information, visit http://www.gnu.org/copyleft/lesser.html

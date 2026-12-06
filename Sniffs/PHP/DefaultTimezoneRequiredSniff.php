@@ -20,7 +20,9 @@
  * @author    Wim Godden <wim.godden@cu.be>
  * @copyright 2012 Cu.be Solutions bvba
  */
-class PHPCompatibility_Sniffs_PHP_DefaultTimeZoneRequiredSniff extends PHPCompatibility_Sniff
+namespace PHPCompatibility\Sniffs\PHP;
+
+class DefaultTimezoneRequiredSniff extends \PHPCompatibility\Sniff
 {
     /**
      * Returns an array of tokens this test wants to listen for.
@@ -43,12 +45,12 @@ class PHPCompatibility_Sniffs_PHP_DefaultTimeZoneRequiredSniff extends PHPCompat
      *
      * @return void
      */
-    public function process(PHP_CodeSniffer_File $phpcsFile, $stackPtr)
+    public function process(\PHP_CodeSniffer\Files\File $phpcsFile, $stackPtr)
     {
         if ($this->supportsAbove('5.4')) {
             if (ini_get('date.timezone') == false) {
                 $error = 'Default timezone is required since PHP 5.4';
-                $phpcsFile->addError($error, $stackPtr);
+                $phpcsFile->addError($error, $stackPtr, 'Required');
             }
         }
 

@@ -99,13 +99,12 @@ class NewKeywordsSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/new_keywords.php', '5.2');
 
-        $this->assertError($file, 14, "\"use\" keyword (for traits/namespaces) is not present in PHP version 5.2 or earlier");
+        $this->assertError($file, 14, "\"use\" keyword (for traits/namespaces/anonymous functions) is not present in PHP version 5.2 or earlier");
     }
 
     /**
      * Test yield
      *
-     * @requires PHP 5.5
      * @return void
      */
     public function testYield()
@@ -118,7 +117,6 @@ class NewKeywordsSniffTest extends BaseSniffTest
     /**
      * testFinally
      *
-     * @requires PHP 5.5
      * @return void
      */
     public function testFinally()

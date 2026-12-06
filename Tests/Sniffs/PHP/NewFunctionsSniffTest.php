@@ -23,7 +23,7 @@ class NewFunctionsSniffTest extends BaseSniffTest
     public function testArrayFillKeys()
     {
         $file = $this->sniffFile('sniff-examples/new_functions.php', '5.1');
-        $this->assertError($file, 3, "The function array_fill_keys is not present in PHP version 5.1 or earlier");
+        $this->assertError($file, 3, "The function array_fill_keys() is not present in PHP version 5.1 or earlier");
 
         // Verify that sniff doesn't throw an error in version 5.2
         $file = $this->sniffFile('sniff-examples/new_functions.php', '5.2');

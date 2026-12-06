@@ -1,0 +1,76 @@
+name: PHPCS security validation
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  legacy-runtime:
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["5.4", "5.5", "5.6"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2.2, phpunit:4.8
+          coverage: none
+      - name: Install legacy dependencies
+        id: legacy_deps
+        run: composer install --no-interaction --no-scripts --no-plugins
+      - run: ln -s "$GITHUB_WORKSPACE" vendor/squizlabs/php_codesniffer/src/Standards/PHPCompatibility
+      - name: Run all original sniff tests
+        run: |
+          phpunit --configuration phpunit.xml --log-junit "$RUNNER_TEMP/legacy.xml" Tests/Sniffs/PHP
+          php -r '$x = simplexml_load_file($argv[1]); $cases = $x->xpath("//testcase"); $skips = $x->xpath("//testcase/skipped"); if (count($cases) !== 299 || count($skips) !== 0) { fwrite(STDERR, "Expected all 299 legacy cases without skips\n"); exit(1); }' "$RUNNER_TEMP/legacy.xml"
+      - name: Run upstream tests for migrated sniffs
+        if: ${{ !cancelled() && steps.legacy_deps.outcome == 'success' }}
+        run: phpunit --configuration phpunit-compat.xml
+      - uses: shivammathur/setup-php@v2
+        if: ${{ !cancelled() && steps.legacy_deps.outcome == 'success' }}
+        with:
+          php-version: "8.2"
+          tools: composer:v2
+          coverage: none
+      - name: Audit the lock resolved on the legacy runtime
+        if: ${{ !cancelled() && steps.legacy_deps.outcome == 'success' }}
+        run: composer audit --locked --no-interaction
+  coverage-offline:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "7.4"
+          tools: composer:v2, phpunit:7.5
+          coverage: xdebug
+      - run: composer install --no-interaction --no-scripts --no-plugins
+      - run: ln -s "$GITHUB_WORKSPACE" vendor/squizlabs/php_codesniffer/src/Standards/PHPCompatibility
+      - run: phpunit --configuration phpunit-coverage.xml --coverage-clover "$RUNNER_TEMP/clover.xml"
+      - run: composer install --working-dir=tools/coverage --no-interaction --no-scripts --no-plugins
+      - run: composer audit --working-dir=tools/coverage --locked --no-interaction
+      - name: Exercise coverage upload configuration without sending data
+        env:
+          CI_BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          mkdir -p build/logs
+          tools/coverage/vendor/bin/php-coveralls --dry-run --coverage_clover "$RUNNER_TEMP/clover.xml" --verbose
+  modern-audit:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          tools: composer:v2
+          coverage: none
+      - run: composer install --no-interaction --no-scripts --no-plugins
+      - run: composer audit --locked --no-interaction
