@@ -19,12 +19,21 @@ use PHPCompatibility\Tests\BaseSniffTest;
  * @group operators
  *
  * @covers \PHPCompatibility\Sniffs\Operators\NewOperatorsSniff
+ * @covers \PHPCompatibility\Sniffs\PHP\NewLanguageConstructsSniff
  *
  * @since 9.0.0 Detection of new operators was originally included in the
  *              NewLanguageConstructSniff (since 5.6).
  */
 class NewOperatorsUnitTest extends BaseSniffTest
 {
+    protected function getSniffCode()
+    {
+        if (in_array($this->getName(false), array('testPow', 'testPowEquals'), true)) {
+            return 'PHPCompatibility.PHP.NewLanguageConstructs';
+        }
+        return parent::getSniffCode();
+    }
+
 
     /**
      * testPow

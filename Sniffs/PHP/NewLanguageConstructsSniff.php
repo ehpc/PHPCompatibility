@@ -40,6 +40,8 @@ class NewLanguageConstructsSniff extends AbstractNewFeatureSniff
      * @var array(string => array(string => bool|string))
      */
     protected $newConstructs = array(
+        'T_POW' => array('5.5' => false, '5.6' => true, 'description' => 'power operator (**)'),
+        'T_POW_EQUAL' => array('5.5' => false, '5.6' => true, 'description' => 'power assignment operator (**=)'),
         'T_NS_SEPARATOR' => array(
             '5.2' => false,
             '5.3' => true,

@@ -167,8 +167,9 @@ class BaseSniffTest extends PHPUnit_TestCase
         }
         $pathToFile = realpath($pathToFile);
 
-        if (isset(self::$sniffFiles[$pathToFile][$targetPhpVersion])) {
-            return self::$sniffFiles[$pathToFile][$targetPhpVersion];
+        $cacheKey = $pathToFile . '|' . $this->getSniffCode();
+        if (isset(self::$sniffFiles[$cacheKey][$targetPhpVersion])) {
+            return self::$sniffFiles[$cacheKey][$targetPhpVersion];
         }
 
         if ($targetPhpVersion !== 'none') {
@@ -185,11 +186,11 @@ class BaseSniffTest extends PHPUnit_TestCase
                 $config->ignored   = array();
                 $ruleset           = new \PHP_CodeSniffer\Ruleset($config);
 
-                self::$sniffFiles[$pathToFile][$targetPhpVersion] = new \PHP_CodeSniffer\Files\LocalFile($pathToFile, $ruleset, $config);
-                self::$sniffFiles[$pathToFile][$targetPhpVersion]->process();
+                self::$sniffFiles[$cacheKey][$targetPhpVersion] = new \PHP_CodeSniffer\Files\LocalFile($pathToFile, $ruleset, $config);
+                self::$sniffFiles[$cacheKey][$targetPhpVersion]->process();
             } else {
                 // PHPCS 2.x.
-                self::$sniffFiles[$pathToFile][$targetPhpVersion] = self::$phpcs->processFile($pathToFile);
+                self::$sniffFiles[$cacheKey][$targetPhpVersion] = self::$phpcs->processFile($pathToFile);
             }
 
         } catch (\Exception $e) {
@@ -197,7 +198,7 @@ class BaseSniffTest extends PHPUnit_TestCase
             return false;
         }
 
-        return self::$sniffFiles[$pathToFile][$targetPhpVersion];
+        return self::$sniffFiles[$cacheKey][$targetPhpVersion];
     }
 
     /**
