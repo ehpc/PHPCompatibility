@@ -105,7 +105,6 @@ class NewKeywordsSniffTest extends BaseSniffTest
     /**
      * Test yield
      *
-     * @requires PHP 5.5
      * @return void
      */
     public function testYield()
@@ -118,7 +117,6 @@ class NewKeywordsSniffTest extends BaseSniffTest
     /**
      * testFinally
      *
-     * @requires PHP 5.5
      * @return void
      */
     public function testFinally()

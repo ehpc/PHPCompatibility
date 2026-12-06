@@ -24,10 +24,19 @@ jobs:
         run: composer install --no-interaction --no-scripts --no-plugins
       - run: ln -s "$GITHUB_WORKSPACE" vendor/squizlabs/php_codesniffer/src/Standards/PHPCompatibility
       - name: Run all original sniff tests
-        run: phpunit --configuration phpunit.xml Tests/Sniffs/PHP
+        run: |
+          phpunit --configuration phpunit.xml --log-junit "$RUNNER_TEMP/legacy.xml" Tests/Sniffs/PHP
+          php -r '$x = simplexml_load_file($argv[1]); $cases = $x->xpath("//testcase"); $skips = $x->xpath("//testcase/skipped"); if (count($cases) !== 299 || count($skips) !== 0) { fwrite(STDERR, "Expected all 299 legacy cases without skips\n"); exit(1); }' "$RUNNER_TEMP/legacy.xml"
       - name: Run upstream tests for migrated sniffs
         if: ${{ !cancelled() && steps.legacy_deps.outcome == 'success' }}
         run: phpunit --configuration phpunit-compat.xml
+      - name: Inspect PHP 5.4 yield tokenization
+        if: ${{ failure() && matrix.php == '5.4' }}
+        run: |
+          status=0
+          ./vendor/bin/phpcs -vvv --standard=. --sniffs=PHPCompatibility.PHP.NewKeywords --runtime-set testVersion 5.4 Tests/Keywords/NewKeywordsUnitTest.inc > "$RUNNER_TEMP/yield-54.log" 2>&1 || status=$?
+          test "$status" -le 2
+          grep -n -i -C 3 'yield\|something\|from' "$RUNNER_TEMP/yield-54.log"
       - uses: shivammathur/setup-php@v2
         if: ${{ !cancelled() && steps.legacy_deps.outcome == 'success' }}
         with:
