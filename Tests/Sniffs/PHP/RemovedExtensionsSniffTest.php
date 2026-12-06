@@ -54,7 +54,7 @@ class RemovedExtensionsSniffTest extends BaseSniffTest
     {
         $this->assertError($this->_sniffFile, 6, "Extension 'cpdf' is removed since PHP 5.1; Use pecl/pdflib instead");
         $this->assertError($this->_sniffFile, 7, "Extension 'cpdf' is removed since PHP 5.1; Use pecl/pdflib instead");
-        $this->assertError($this->_sniffFile, 8, "Extension 'cpdf' is removed since PHP 5.3");
+        $this->assertError($this->_sniffFile, 8, "Extension 'cpdf' is removed since PHP 5.1; Use pecl/pdflib instead");
     }
 
     /**

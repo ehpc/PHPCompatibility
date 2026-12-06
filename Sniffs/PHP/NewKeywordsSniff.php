@@ -253,9 +253,18 @@ class NewKeywordsSniff extends AbstractNewFeatureSniff
             unset($nextToken);
         }
 
-        if ($tokenType === 'T_YIELD_FROM' && $tokens[($stackPtr - 1)]['type'] === 'T_YIELD_FROM') {
-            // Multi-line "yield from", no need to report it twice.
-            return;
+        if ($tokenType === 'T_YIELD_FROM') {
+            $content = strtolower(trim($tokens[$stackPtr]['content']));
+            if ($content === 'from') {
+                // The second half of a split token cannot start another yield expression.
+                return;
+            }
+            if ($content === 'yield') {
+                $nextPart = $phpcsFile->findNext(\T_WHITESPACE, ($stackPtr + 1), null, true);
+                if ($nextPart !== false && in_array($tokens[$nextPart]['type'], array('T_COMMENT', 'T_DOC_COMMENT_OPEN_TAG', 'T_DOC_COMMENT_STRING'), true)) {
+                    $tokenType = 'T_YIELD';
+                }
+            }
         }
 
         if (isset($this->newKeywords[$tokenType]) === false) {
