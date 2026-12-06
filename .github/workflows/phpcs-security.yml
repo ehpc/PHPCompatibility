@@ -28,6 +28,13 @@ jobs:
       - name: Run upstream tests for migrated sniffs
         if: ${{ !cancelled() && steps.legacy_deps.outcome == 'success' }}
         run: phpunit --configuration phpunit-compat.xml
+      - name: Inspect yield tokenization
+        if: ${{ failure() && matrix.php == '5.6' }}
+        run: |
+          status=0
+          ./vendor/bin/phpcs -vvv --standard=. --sniffs=PHPCompatibility.PHP.NewKeywords --runtime-set testVersion 5.4 Tests/Keywords/NewKeywordsUnitTest.inc > "$RUNNER_TEMP/yield-tokens.log" 2>&1 || status=$?
+          test "$status" -le 2
+          grep -n -i -C 3 'yield\|something\|from' "$RUNNER_TEMP/yield-tokens.log"
       - uses: shivammathur/setup-php@v2
         if: ${{ !cancelled() && steps.legacy_deps.outcome == 'success' }}
         with:

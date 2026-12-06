@@ -70,6 +70,12 @@ class BaseSniffTest extends PHPUnit_Framework_TestCase
             $ruleset = new \PHP_CodeSniffer\Ruleset($config);
             $phpcsFile = new \PHP_CodeSniffer\Files\LocalFile($filename, $ruleset, $config);
             $phpcsFile->process();
+            static $diagnosticFiles = array();
+            $diagnosticClass = get_class($this);
+            if (in_array($diagnosticClass, array('NonStaticMagicMethodsSniffTest', 'RemovedExtensionsSniffTest', 'RemovedHashAlgorithmsSniffTest'), true) && !isset($diagnosticFiles[$filename])) {
+                $diagnosticFiles[$filename] = true;
+                fwrite(STDERR, 'MIGRATION_FILE ' . json_encode(array('class' => $diagnosticClass, 'errors' => $this->gatherErrors($phpcsFile), 'warnings' => $this->gatherWarnings($phpcsFile))) . "\n");
+            }
         } catch (Exception $e) {
             $this->fail('An unexpected exception has been caught: ' . $e->getMessage());
             return false;
