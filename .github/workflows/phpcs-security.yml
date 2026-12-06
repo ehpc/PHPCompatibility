@@ -49,6 +49,8 @@ jobs:
       - run: composer install --working-dir=tools/coverage --no-interaction --no-scripts --no-plugins
       - run: composer audit --working-dir=tools/coverage --locked --no-interaction
       - name: Exercise coverage upload configuration without sending data
+        env:
+          CI_BUILD_NUMBER: ${{ github.run_number }}
         run: |
           mkdir -p build/logs
           tools/coverage/vendor/bin/php-coveralls --dry-run --coverage_clover "$RUNNER_TEMP/clover.xml" --verbose

@@ -45,7 +45,7 @@ class DefaultTimezoneRequiredSniff extends \PHPCompatibility\Sniff
      *
      * @return void
      */
-    public function process(PHP_CodeSniffer_File $phpcsFile, $stackPtr)
+    public function process(\PHP_CodeSniffer\Files\File $phpcsFile, $stackPtr)
     {
         if ($this->supportsAbove('5.4')) {
             if (ini_get('date.timezone') == false) {
