@@ -1065,8 +1065,10 @@ class DeprecatedFunctionsSniffTest extends BaseSniffTest
      */
     public function testSettingTestVersion()
     {
-        $file = $this->sniffFile('sniff-examples/deprecated_functions.php', '5.3');
-
+        $file = $this->sniffFile('sniff-examples/deprecated_functions.php', '5.2');
         $this->assertNoViolation($file, 19);
+
+        $file = $this->sniffFile('sniff-examples/deprecated_functions.php', '5.3');
+        $this->assertWarning($file, 19, 'Function mysqli_fetch() is deprecated since PHP 5.3; Use mysqli_stmt::fetch() instead');
     }
 }
