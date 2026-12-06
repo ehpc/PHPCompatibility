@@ -61,7 +61,7 @@ class ForbiddenCallTimePassByReferenceSniffTest extends BaseSniffTest
      */
     public function testCallTimePassByReferenceSingleParam()
     {
-        $this->assertError($this->_sniffFile, 15, 'Using a call-time pass-by-reference is prohibited since php 5.4');
+        $this->assertError($this->_sniffFile, 15, 'Using a call-time pass-by-reference is deprecated since PHP 5.3 and prohibited since PHP 5.4');
     }
 
     /**
@@ -71,7 +71,7 @@ class ForbiddenCallTimePassByReferenceSniffTest extends BaseSniffTest
      */
     public function testCallTimePassByReferenceMultiParam()
     {
-        $this->assertError($this->_sniffFile, 19, 'Using a call-time pass-by-reference is prohibited since php 5.4');
+        $this->assertError($this->_sniffFile, 19, 'Using a call-time pass-by-reference is deprecated since PHP 5.3 and prohibited since PHP 5.4');
     }
 
     /**
@@ -81,7 +81,7 @@ class ForbiddenCallTimePassByReferenceSniffTest extends BaseSniffTest
      */
     public function testCallTimePassByReferenceNested()
     {
-        $this->assertError($this->_sniffFile, 22, 'Using a call-time pass-by-reference is prohibited since php 5.4');
+        $this->assertError($this->_sniffFile, 22, 'Using a call-time pass-by-reference is deprecated since PHP 5.3 and prohibited since PHP 5.4');
     }
 
     /**
@@ -91,7 +91,7 @@ class ForbiddenCallTimePassByReferenceSniffTest extends BaseSniffTest
      */
     public function testCallTimePassByReferenceGlobal()
     {
-        $this->assertError($this->_sniffFile, 44, 'Using a call-time pass-by-reference is prohibited since php 5.4');
+        $this->assertError($this->_sniffFile, 44, 'Using a call-time pass-by-reference is deprecated since PHP 5.3 and prohibited since PHP 5.4');
     }
 
     /**
@@ -117,7 +117,7 @@ class ForbiddenCallTimePassByReferenceSniffTest extends BaseSniffTest
      */
     public function testCallTimePassByReferenceWithWhiteSpace()
     {
-        $this->assertError($this->_sniffFile, 29, 'Using a call-time pass-by-reference is prohibited since php 5.4');
+        $this->assertError($this->_sniffFile, 29, 'Using a call-time pass-by-reference is deprecated since PHP 5.3 and prohibited since PHP 5.4');
     }
 
     /**
@@ -132,4 +132,3 @@ class ForbiddenCallTimePassByReferenceSniffTest extends BaseSniffTest
         $this->assertNoViolation($file, 29);
     }
 }
-

@@ -60,7 +60,7 @@ class PregReplaceEModifierSniffTest extends BaseSniffTest
      */
     public function testDeprecatedPregReplace()
     {
-        $error = "preg_replace() - /e modifier is deprecated in PHP 5.5";
+        $error = "preg_replace() - /e modifier is deprecated since PHP 5.5 and removed since PHP 7.0";
 
         $this->assertError($this->_sniffFile, 50, $error);
         $this->assertError($this->_sniffFile, 51, $error);

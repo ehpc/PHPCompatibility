@@ -42,7 +42,7 @@ class RemovedHashAlgorithmsSniffTest extends BaseSniffTest
     public function testHashFile()
     {
         $this->assertNoViolation($this->_sniffFile, 3);
-        $this->assertError($this->_sniffFile, 4, "The Salsa10 and Salsa20 hash algorithms have been removed since PHP 5.4");
+        $this->assertError($this->_sniffFile, 4, "The salsa10 hash algorithm is removed since PHP 5.4");
         $this->assertError($this->_sniffFile, 5, "The Salsa10 and Salsa20 hash algorithms have been removed since PHP 5.4");
         $this->assertError($this->_sniffFile, 6, "The Salsa10 and Salsa20 hash algorithms have been removed since PHP 5.4");
         $this->assertError($this->_sniffFile, 7, "The Salsa10 and Salsa20 hash algorithms have been removed since PHP 5.4");
@@ -55,7 +55,7 @@ class RemovedHashAlgorithmsSniffTest extends BaseSniffTest
      */
     public function testHashHmacFile()
     {
-        $this->assertError($this->_sniffFile, 9, "The Salsa10 and Salsa20 hash algorithms have been removed since PHP 5.4");
+        $this->assertError($this->_sniffFile, 9, "The salsa10 hash algorithm is removed since PHP 5.4");
     }
 
     /**
@@ -65,7 +65,7 @@ class RemovedHashAlgorithmsSniffTest extends BaseSniffTest
      */
     public function testHashHmac()
     {
-        $this->assertError($this->_sniffFile, 11, "The Salsa10 and Salsa20 hash algorithms have been removed since PHP 5.4");
+        $this->assertError($this->_sniffFile, 11, "The salsa20 hash algorithm is removed since PHP 5.4");
     }
 
     /**
@@ -75,7 +75,7 @@ class RemovedHashAlgorithmsSniffTest extends BaseSniffTest
      */
     public function testHashInit()
     {
-        $this->assertError($this->_sniffFile, 13, "The Salsa10 and Salsa20 hash algorithms have been removed since PHP 5.4");
+        $this->assertError($this->_sniffFile, 13, "The salsa20 hash algorithm is removed since PHP 5.4");
     }
 
     /**
@@ -85,7 +85,7 @@ class RemovedHashAlgorithmsSniffTest extends BaseSniffTest
      */
     public function testHash()
     {
-        $this->assertError($this->_sniffFile, 15, "The Salsa10 and Salsa20 hash algorithms have been removed since PHP 5.4");
+        $this->assertError($this->_sniffFile, 15, "The salsa10 hash algorithm is removed since PHP 5.4");
         $this->assertError($this->_sniffFile, 16, "The Salsa10 and Salsa20 hash algorithms have been removed since PHP 5.4");
     }
 

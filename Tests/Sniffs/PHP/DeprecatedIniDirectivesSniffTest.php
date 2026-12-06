@@ -283,7 +283,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
     
-        $this->assertWarning($file, 62, "INI directive 'iconv.input_encoding' is deprecated from PHP 5.6");
+        $this->assertWarning($file, 62, "INI directive 'iconv.input_encoding' is deprecated since PHP 5.6");
         $this->assertWarning($file, 63, "INI directive 'iconv.input_encoding' is deprecated from PHP 5.6");
     }
 
@@ -296,7 +296,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
     
-        $this->assertWarning($file, 65, "INI directive 'iconv.output_encoding' is deprecated from PHP 5.6");
+        $this->assertWarning($file, 65, "INI directive 'iconv.output_encoding' is deprecated since PHP 5.6");
         $this->assertWarning($file, 66, "INI directive 'iconv.output_encoding' is deprecated from PHP 5.6");
     }
     
@@ -309,7 +309,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
     
-        $this->assertWarning($file, 68, "INI directive 'iconv.internal_encoding' is deprecated from PHP 5.6");
+        $this->assertWarning($file, 68, "INI directive 'iconv.internal_encoding' is deprecated since PHP 5.6");
         $this->assertWarning($file, 69, "INI directive 'iconv.internal_encoding' is deprecated from PHP 5.6");
     }
     
@@ -323,7 +323,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
     
-        $this->assertWarning($file, 71, "INI directive 'mbstring.http_input' is deprecated from PHP 5.6");
+        $this->assertWarning($file, 71, "INI directive 'mbstring.http_input' is deprecated since PHP 5.6");
         $this->assertWarning($file, 72, "INI directive 'mbstring.http_input' is deprecated from PHP 5.6");
     }
     
@@ -336,7 +336,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
     
-        $this->assertWarning($file, 74, "INI directive 'mbstring.http_output' is deprecated from PHP 5.6");
+        $this->assertWarning($file, 74, "INI directive 'mbstring.http_output' is deprecated since PHP 5.6");
         $this->assertWarning($file, 75, "INI directive 'mbstring.http_output' is deprecated from PHP 5.6");
     }
     
@@ -349,7 +349,7 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php');
     
-        $this->assertWarning($file, 77, "INI directive 'mbstring.internal_encoding' is deprecated from PHP 5.6");
+        $this->assertWarning($file, 77, "INI directive 'mbstring.internal_encoding' is deprecated since PHP 5.6");
         $this->assertWarning($file, 78, "INI directive 'mbstring.internal_encoding' is deprecated from PHP 5.6");
     }
     
@@ -359,6 +359,6 @@ class DeprecatedIniDirectivesSniffTest extends BaseSniffTest
     {
         $file = $this->sniffFile('sniff-examples/deprecated_ini_directives.php', '5.3');
 
-        $this->assertWarning($file, 54, "INI directive 'safe_mode_protected_env_vars' is deprecated from PHP 5.3");
+        $this->assertWarning($file, 54, "INI directive 'safe_mode_protected_env_vars' is deprecated since PHP 5.3");
     }
 }

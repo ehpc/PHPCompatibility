@@ -115,6 +115,6 @@ class LongArraysSniffTest extends BaseSniffTest
         $this->assertNoViolation($file, 3);
 
         $file = $this->sniffFile('sniff-examples/long_arrays.php', '5.3');
-        $this->assertWarning($file, 3, "The use of long predefined variables has been deprecated in 5.3 and removed in 5.4; Found '\$HTTP_POST_VARS'");
+        $this->assertWarning($file, 3, "Global variable '\$HTTP_POST_VARS' is deprecated since PHP 5.3; Use \$_POST instead");
     }
 }
