@@ -1,0 +1,41 @@
+name: PHPCS security validation
+on:
+  pull_request:
+    paths:
+      - 'composer.json'
+      - 'Sniffs/**'
+      - 'Tests/**'
+      - '.github/workflows/phpcs-security.yml'
+permissions:
+  contents: read
+jobs:
+  legacy-sniff:
+    runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        php: ['5.3', '5.6']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2.2, phpunit:4.8
+          coverage: none
+      - run: composer install --no-interaction --no-scripts --no-plugins
+      - run: ln -s "$GITHUB_WORKSPACE" vendor/squizlabs/php_codesniffer/CodeSniffer/Standards/PHPCompatibility
+      - run: phpunit --configuration phpunit.xml Tests/Sniffs/PHP/DeprecatedFunctionsSniffTest.php
+  audit:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer:v2
+          coverage: none
+      - run: composer update --no-interaction --no-scripts --no-plugins --no-install
+      - run: composer audit --locked
